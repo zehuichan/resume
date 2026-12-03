@@ -1,0 +1,208 @@
+{
+  "lockVersion": 1,
+  "kit": {
+    "repository": "https://github.com/zehuichan/vibe-harness",
+    "version": "0.3.0",
+    "ref": "v0.3.0",
+    "commit": "8c0f04bd6fdf4904617263d95f4445f516107466"
+  },
+  "variables": {
+    "PROJECT_NAME": "resume"
+  },
+  "skills": [
+    "agent-experience",
+    "agent-notes",
+    "code-review",
+    "code-style",
+    "docs-standard",
+    "error-handling",
+    "find-simplifications",
+    "lifecycle-review",
+    "perf-evidence",
+    "pre-push-checks",
+    "prose-standard",
+    "responsive-ui",
+    "self-review",
+    "test-reliability",
+    "trim-cot-leakage",
+    "ui-ux-review",
+    "upgrade-guide",
+    "vibe-harness-bootstrap"
+  ],
+  "claude": "symlink",
+  "files": {
+    ".agents/notes/AGENTS.md": {
+      "source": "templates/agent-notes/AGENTS.md",
+      "upstream": "f54c42072d6956969c0eac8604cd70567a5219d04506f579a276236b59f8c2f4"
+    },
+    ".agents/notes/archived/AGENTS.md": {
+      "source": "templates/agent-notes/archived/AGENTS.md",
+      "upstream": "9043057ca8d26aae256b5828096c8cc2e9a27cc7463bacab027bb57d49f7eeab"
+    },
+    ".agents/notes/implemented/AGENTS.md": {
+      "source": "templates/agent-notes/implemented/AGENTS.md",
+      "upstream": "bb4589a8bff0f4646b96008d10a42d116e3a78e92b7999692f13824c472a2769"
+    },
+    ".agents/notes/README.md": {
+      "source": "templates/agent-notes/README.md",
+      "upstream": "ccbc10a4f82277253d7b596401d90a09afff171500d2ca07bd5e0f33df551bb4"
+    },
+    ".agents/skills/agent-experience/SKILL.md": {
+      "source": "skills/agent-experience/SKILL.md",
+      "upstream": "6a60a2660f9b717ecaab99c548eccfe33b38facc3dacd1484f0a04e9d38f2d77"
+    },
+    ".agents/skills/agent-notes/SKILL.md": {
+      "source": "skills/agent-notes/SKILL.md",
+      "upstream": "e12ca36c11c86d67819b0011c67c6938aad3fe2d0d217b2250e91a297fb4be0b"
+    },
+    ".agents/skills/code-review/SKILL.md": {
+      "source": "skills/code-review/SKILL.md",
+      "upstream": "ceb59687a90276f8b438d53cda322787684b8447e1e9541cf97a0147233a0fd9"
+    },
+    ".agents/skills/code-style/SKILL.md": {
+      "source": "skills/code-style/SKILL.md",
+      "upstream": "a000e70ad664c0e65ff026b456e6c1ae937782c2958b7b91f4218630223281f4"
+    },
+    ".agents/skills/docs-standard/references/page-structure.md": {
+      "source": "skills/docs-standard/references/page-structure.md",
+      "upstream": "e856622e614d04ccabaa8f30cfd9598d8c605a737444d8bb77f457babedc921d"
+    },
+    ".agents/skills/docs-standard/references/review.md": {
+      "source": "skills/docs-standard/references/review.md",
+      "upstream": "af2733402998cd8e58afd1ae70a0f10ae79a67b3a2e67a7c69a5eea24e9ee148"
+    },
+    ".agents/skills/docs-standard/SKILL.md": {
+      "source": "skills/docs-standard/SKILL.md",
+      "upstream": "45cff8a9b5ba317315f292be60210ed4f598954be52d52fd9f44cd81374158ad"
+    },
+    ".agents/skills/error-handling/references/error-codes.md": {
+      "source": "skills/error-handling/references/error-codes.md",
+      "upstream": "6178013bd7b3c3ac1dc662b291cbb6f6d76aa2dba929a25b950cf7fbcf6ff31b"
+    },
+    ".agents/skills/error-handling/SKILL.md": {
+      "source": "skills/error-handling/SKILL.md",
+      "upstream": "7ff421e5ffb4685324b6ae2e273cfe37e13d514dcc0f8ddac170165fd5cd4fdf"
+    },
+    ".agents/skills/find-simplifications/references/patterns.md": {
+      "source": "skills/find-simplifications/references/patterns.md",
+      "upstream": "f364ce8336e9530a13358ffe5ee06b036ad345efc7b63ddf8e4130b606684e62"
+    },
+    ".agents/skills/find-simplifications/SKILL.md": {
+      "source": "skills/find-simplifications/SKILL.md",
+      "upstream": "781ea28ea95576c2e85ab33eedc839e04e9cda30092bf3cc0e05adbcbf268ff8"
+    },
+    ".agents/skills/lifecycle-review/SKILL.md": {
+      "source": "skills/lifecycle-review/SKILL.md",
+      "upstream": "bc12eb29a0f40f209456b5eaf9d79f1cc479b20cd1a1fb2d88092d302b553b1b"
+    },
+    ".agents/skills/perf-evidence/SKILL.md": {
+      "source": "skills/perf-evidence/SKILL.md",
+      "upstream": "66d1f1eec8d6bb5bb22cc45148e8b130b42bb5907ab49ec40e585358decb9db0"
+    },
+    ".agents/skills/pre-push-checks/SKILL.md": {
+      "source": "skills/pre-push-checks/SKILL.md",
+      "upstream": "0c01d8e62916f2d531f306a705c3575f9df15f0a9185033727ab24c5a16cee0e"
+    },
+    ".agents/skills/prose-standard/references/examples.md": {
+      "source": "skills/prose-standard/references/examples.md",
+      "upstream": "0e3dc9687d41ab9d54cb790bd1c3898a0ff8a0472846543575d5c2bb3d988e3e"
+    },
+    ".agents/skills/prose-standard/SKILL.md": {
+      "source": "skills/prose-standard/SKILL.md",
+      "upstream": "1712583387bf0cbe89399ccbe9582cd2571f2bddacf6d484ce832aac29695c7e"
+    },
+    ".agents/skills/responsive-ui/SKILL.md": {
+      "source": "skills/responsive-ui/SKILL.md",
+      "upstream": "5e7027a842bb929817b741624f9064d3584ff5265a4693198d215e5a1fa6ccc7"
+    },
+    ".agents/skills/self-review/SKILL.md": {
+      "source": "skills/self-review/SKILL.md",
+      "upstream": "fb095f61c1a464b41e0db869b2f6d8e5cbe310db45aed6e05ff782c1da5b5de4"
+    },
+    ".agents/skills/test-reliability/references/ci-flake-diagnosis.md": {
+      "source": "skills/test-reliability/references/ci-flake-diagnosis.md",
+      "upstream": "a949e9bfe10602b01d4a37e0e2f8ee4970cb5504746a13cba16a629c84c43bca"
+    },
+    ".agents/skills/test-reliability/SKILL.md": {
+      "source": "skills/test-reliability/SKILL.md",
+      "upstream": "d11485dfe8f130ec7a265b84977d5abda9c6e9fc8f40b88d9d8a9b6235d475f7"
+    },
+    ".agents/skills/trim-cot-leakage/references/examples.md": {
+      "source": "skills/trim-cot-leakage/references/examples.md",
+      "upstream": "e46c4f760ed96eb78403831724d57a5a082978efbef8a6a057fb419fb797dfbb"
+    },
+    ".agents/skills/trim-cot-leakage/references/recall-batteries.md": {
+      "source": "skills/trim-cot-leakage/references/recall-batteries.md",
+      "upstream": "f62dc103812191f40d32e74ee8bc2ee8a6b6182138d09c45ea2849768a6a8d0f"
+    },
+    ".agents/skills/trim-cot-leakage/SKILL.md": {
+      "source": "skills/trim-cot-leakage/SKILL.md",
+      "upstream": "2e7b367ccc74a169edd16bbf959d9f63d03d9c1b0f044920fbd137fdc2f069a0"
+    },
+    ".agents/skills/ui-ux-review/references/alignment.md": {
+      "source": "skills/ui-ux-review/references/alignment.md",
+      "upstream": "3fe63c41c2bddf34dd1ebe58ecd67e44a8b82e8f68e03bce3a634b6913a3bb2d"
+    },
+    ".agents/skills/ui-ux-review/references/icons.md": {
+      "source": "skills/ui-ux-review/references/icons.md",
+      "upstream": "aba9504dc843cbf19a9f9629b4ee513dd9ba425837f99ef658c1c28a1bbba5e5"
+    },
+    ".agents/skills/ui-ux-review/references/review-cases.md": {
+      "source": "skills/ui-ux-review/references/review-cases.md",
+      "upstream": "3649aeaa11ad4dad9acf065c73d1484b55caa2ea0cd2c573d54c213ffbcc2de0"
+    },
+    ".agents/skills/ui-ux-review/references/review-workflow.md": {
+      "source": "skills/ui-ux-review/references/review-workflow.md",
+      "upstream": "7a21472e19987a10ec03dbe218751d3973ec8465c95cab7e276c7b9009a1f666"
+    },
+    ".agents/skills/ui-ux-review/references/spacing.md": {
+      "source": "skills/ui-ux-review/references/spacing.md",
+      "upstream": "d1420dd837b790d4fcdca8d4b204ab57870496151adf82ba8727d0c0fd982a65"
+    },
+    ".agents/skills/ui-ux-review/SKILL.md": {
+      "source": "skills/ui-ux-review/SKILL.md",
+      "upstream": "7f8231e55fa701c40e3c3e23a0c0bef2606c263be5e8dc0fa8c5af7203eb0102"
+    },
+    ".agents/skills/upgrade-guide/references/template.md": {
+      "source": "skills/upgrade-guide/references/template.md",
+      "upstream": "1da07ee81401a2299c7b78036e96c7eec18b4f980535e86f85660d739e67f763"
+    },
+    ".agents/skills/upgrade-guide/SKILL.md": {
+      "source": "skills/upgrade-guide/SKILL.md",
+      "upstream": "b991970755cff509dc9f5096ed37ed70d5f0ae0574912ce22b3d2c4f83fc9821"
+    },
+    ".agents/skills/vibe-harness-bootstrap/SKILL.md": {
+      "source": "skills/vibe-harness-bootstrap/SKILL.md",
+      "upstream": "d1072a293ee0fd2c646682a6c22a789e8977eb17875bf426319c518f37940e93"
+    },
+    "docs/AGENTS.md": {
+      "source": "templates/docs-AGENTS.md",
+      "upstream": "191c2b782a337d86e1b99c08e90971b515be3152912b8d6071d306c6355b2a57"
+    },
+    "docs/defensive-patterns/general.md": {
+      "source": "templates/defensive-patterns/general.md",
+      "upstream": "c214fc71df58ad4b074e387d5ecdb46226159ca9c9c86d710ed8384c56e09d58"
+    },
+    "docs/defensive-patterns/README.md": {
+      "source": "templates/defensive-patterns/README.md",
+      "upstream": "30f95e9b470f62cf79ab2165700c65c93855f76831d5b365f1a6189e16a5f71c"
+    }
+  },
+  "blocks": {
+    ".gitignore": {
+      "source": "templates/gitignore.tmpl",
+      "upstream": "b878c97d49e3ab81e91dd81383554bcc53ac379fa26871cb9cd60f9fec3530dc"
+    },
+    "AGENTS.md": {
+      "source": "templates/AGENTS.md.tmpl",
+      "upstream": "86081ca060050285fb3101120d47e41e65e369c24dc4b0caf510b919e94d0cd1"
+    }
+  },
+  "seeds": {
+    ".agents/notes/proposed/.gitkeep": "created",
+    ".agents/notes/rejected/.gitkeep": "created",
+    ".agents/project-profile.md": "created",
+    "CLAUDE.md": "created"
+  },
+  "mirrors": []
+}

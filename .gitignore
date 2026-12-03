@@ -24,3 +24,7 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw*
+
+# vibe-harness:begin
+.agent-scratch/
+# vibe-harness:end
