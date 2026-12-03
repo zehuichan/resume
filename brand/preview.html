@@ -3,408 +3,449 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>陈泽辉 · Brand</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <title>陈泽辉 · 设计规范预览</title>
+    <link rel="icon" href="./mark.svg" />
+    <!-- 令牌和 src/styles.css（工具界面和纸面 sheet-*）一一对应；改一处同时改这里 -->
     <style>
       :root {
-        /* 色值和 DESIGN.md 的 Colors、src/shared/styles/ui.css 一一对应；改一处同时改三处。
-         * 灰阶：bg（页面底）→ muted（次要底）→ surface-soft（悬停）→ selected（当前项）；
-         * accent / primary-strong / tech 是简历纸面的例外色，只给 mini 纸面用 */
-        --primary: #00696e;
-        --primary-strong: #005055;
-        --primary-soft: #d2e9ea;
-        --accent: #00696e;
-        --on-primary: #ffffff;
-        --ink: #1f1f1f;
-        --ink-soft: #444746;
-        --ink-muted: #444746;
-        --ink-faint: #6b7280;
-        --bg: #fafafa;
-        --muted: #f5f5f5;
-        --surface: #ffffff;
-        --surface-soft: #f0f0f0;
+        --brand: #1db3b5;
+
+        --background: #fafafa;
+        --foreground: #1f1f1f;
+        --card: #ffffff;
+        --muted-foreground: #444746;
+        --border: #e5e5e5;
+        --ring: #087a7c;
+
+        --primary: #087a7c;
+        --primary-foreground: #ffffff;
+        --primary-soft: #d6f1f2;
+        --link: #087a7c;
+        --accent: #f0f0f0;
         --selected: #e4e4e4;
-        --hairline: #e5e5e5;
-        --paper: #ffffff;
-        --code-bg: #0b0d12;
-        --radius: 6px;
-        --font: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-        --mono: 'IBM Plex Mono', ui-monospace, monospace;
-        --cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        --selected-foreground: #1f1f1f;
+        --bad: #b3261e;
+
+        --sheet-paper: #ffffff;
+        --sheet-ink: #111827;
+        --sheet-ink-soft: #5b6472;
+        --sheet-ink-faint: #6b7280;
+        --sheet-accent: #087a7c;
+        --sheet-rule: #1db3b5;
+        --sheet-tech: #065254;
+        --sheet-line: rgba(17, 24, 39, 0.1);
+        color-scheme: light;
       }
-      html.dark {
-        --primary: #0e7f84;
-        --primary-strong: #0b6c70;
-        --primary-soft: #1d4547;
-        --accent: #6cb8bc;
-        --on-primary: #ffffff;
-        --ink: #e3e3e3;
-        --ink-soft: #c4c7c5;
-        --ink-muted: #c4c7c5;
-        --ink-faint: #858d94;
-        --bg: #131314;
-        --muted: #1e1f20;
-        --surface: #1e1f20;
-        --surface-soft: #333537;
+      .dark {
+        --background: #131314;
+        --foreground: #e3e3e3;
+        --card: #1e1f20;
+        --muted-foreground: #c4c7c5;
+        --border: #444746;
+        --ring: #1db3b5;
+
+        --primary: #087a7c;
+        --primary-foreground: #ffffff;
+        --primary-soft: #164344;
+        --link: #1db3b5;
+        --accent: #333537;
         --selected: #3a3c3e;
-        --hairline: #444746;
-        --paper: #ffffff;
-        --code-bg: #131314;
+        --selected-foreground: #e3e3e3;
+        --bad: #f2b8b5;
+
+        --sheet-paper: #191c1e;
+        --sheet-ink: #e4e7e9;
+        --sheet-ink-soft: #b2b9bf;
+        --sheet-ink-faint: #858d94;
+        --sheet-accent: #1db3b5;
+        --sheet-rule: #1b6062;
+        --sheet-tech: #d3d8dc;
+        --sheet-line: #30353a;
         color-scheme: dark;
       }
+    </style>
+    <style>
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        font-family: var(--font);
-        color: var(--ink);
-        background: var(--bg);
-        line-height: 1.5;
-        transition:
-          background 0.2s ease,
-          color 0.2s ease;
+        font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+        font-size: 14px;
+        line-height: 22px;
+        color: var(--foreground);
+        background: var(--background);
+      }
+      ::selection {
+        background: var(--primary-soft);
+      }
+      code,
+      .mono {
+        font-family: ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
       }
       .page {
-        width: min(1080px, calc(100% - 32px));
+        width: min(1080px, calc(100% - 64px));
         margin: 0 auto;
-        padding: 40px 0 72px;
+        padding: 32px 0 48px;
       }
       header {
         display: flex;
-        flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 36px;
         padding-bottom: 20px;
-        border-bottom: 1px solid var(--hairline);
-      }
-      .lockup {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .lockup span {
-        font-family: var(--cn);
-        font-size: 22px;
-        font-weight: 600;
-        letter-spacing: 0;
-      }
-      .meta-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-      }
-      .meta {
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--ink-muted);
-      }
-      .theme-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        height: 32px;
-        padding: 0 12px;
-        border: 1px solid var(--hairline);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--ink);
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 500;
-        cursor: pointer;
-      }
-      .theme-toggle:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .swatch-grid-label {
-        margin: 0 0 10px;
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--ink-muted);
-      }
-      .swatches + .swatch-grid-label {
-        margin-top: 18px;
-      }
-      .light-only {
-        display: block;
-      }
-      .dark-only {
-        display: none;
-      }
-      html.dark .light-only {
-        display: none;
-      }
-      html.dark .dark-only {
-        display: block;
+        border-bottom: 1px solid var(--border);
       }
       h1 {
         margin: 8px 0 0;
-        font-size: 28px;
-        letter-spacing: -0.5px;
-      }
-      h2 {
-        margin: 0 0 14px;
-        font-size: 13px;
+        font-size: 22px;
+        line-height: 30px;
         font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--ink-muted);
+      }
+      .meta {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--muted-foreground);
+      }
+      .header-side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      .theme-switch {
+        display: inline-flex;
+        padding: 2px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--background);
+      }
+      .theme-switch button {
+        height: 28px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        font: inherit;
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--muted-foreground);
+        cursor: pointer;
+      }
+      .theme-switch button[aria-pressed='true'] {
+        background: var(--selected);
+        color: var(--selected-foreground);
+        font-weight: 500;
       }
       section {
-        margin-top: 32px;
-        padding: 22px;
-        border: 1px solid var(--hairline);
-        border-radius: 14px;
-        background: var(--surface);
-      }
-      .swatches {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-        gap: 10px;
-      }
-      .swatch {
-        border: 1px solid var(--hairline);
+        margin-top: 24px;
+        padding: 20px 24px;
+        border: 1px solid var(--border);
         border-radius: 10px;
-        overflow: hidden;
+        background: var(--card);
       }
-      .swatch .chip {
-        height: 64px;
+      h2 {
+        margin: 0 0 16px;
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
       }
-      .swatch .info {
-        padding: 8px 10px;
+      h3 {
+        margin: 20px 0 8px;
         font-size: 12px;
+        line-height: 18px;
+        font-weight: 500;
+        color: var(--muted-foreground);
       }
-      .swatch code {
-        display: block;
-        margin-top: 2px;
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--ink-muted);
-      }
-      .type-row {
-        display: grid;
-        gap: 14px;
-      }
-      .type-row article {
-        display: grid;
-        grid-template-columns: 140px 1fr;
-        gap: 12px;
-        align-items: baseline;
-        padding-bottom: 12px;
-        border-bottom: 1px solid var(--hairline);
-      }
-      .type-row article:last-child {
-        border-bottom: 0;
-        padding-bottom: 0;
-      }
-      .type-row .token {
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--ink-muted);
+      h2 + h3 {
+        margin-top: 0;
       }
       .row {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
         align-items: center;
+        gap: 12px;
       }
+
+      .marks {
+        display: flex;
+        align-items: flex-end;
+        gap: 32px;
+      }
+      .marks small {
+        display: block;
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 16px;
+        color: var(--muted-foreground);
+        text-align: center;
+      }
+      .lockups {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .lockups div {
+        padding: 20px 24px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .boot {
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: 160px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--background);
+      }
+      .boot .btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .hero i {
+        display: block;
+        min-height: 112px;
+      }
+      .hero > div {
+        padding: 20px 24px;
+      }
+      .hero-name {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+      }
+      .hero code {
+        margin-left: 8px;
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--muted-foreground);
+      }
+      .hero p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--muted-foreground);
+      }
+      .ramp {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+        gap: 8px;
+      }
+      .swatch {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+      .swatch i {
+        display: block;
+        height: 56px;
+        border-bottom: 1px solid var(--border);
+      }
+      .swatch div {
+        padding: 6px 10px 8px;
+        font-size: 12px;
+        line-height: 18px;
+      }
+      .swatch code {
+        display: block;
+        font-size: 11px;
+        line-height: 16px;
+        color: var(--muted-foreground);
+      }
+
+      .type article {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 16px;
+        align-items: baseline;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .type article:last-child {
+        border-bottom: 0;
+      }
+      .type code {
+        font-size: 11px;
+        line-height: 16px;
+        color: var(--muted-foreground);
+      }
+
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         height: 36px;
         padding: 0 14px;
-        border-radius: var(--radius);
-        border: 1px solid transparent;
-        font-size: 14px;
-        font-weight: 500;
-        cursor: default;
-      }
-      .btn-primary {
-        background: var(--primary);
-        color: var(--on-primary);
-      }
-      .btn-current {
-        background: var(--selected);
-        color: var(--ink);
-      }
-      .btn-ghost {
+        border: 0;
+        border-radius: 6px;
         background: transparent;
-        color: var(--ink-soft);
+        font: inherit;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--muted-foreground);
+        white-space: nowrap;
+        cursor: pointer;
       }
-      .btn-ghost:hover {
-        background: var(--surface-soft);
-        color: var(--ink);
+      .btn:hover {
+        background: var(--accent);
+        color: var(--foreground);
       }
-      .kbd {
+      .btn[aria-current='page'] {
+        background: var(--selected);
+        color: var(--selected-foreground);
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      .dock {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        min-width: 20px;
-        height: 20px;
-        padding: 0 4px;
-        border: 1px solid var(--hairline);
-        border-radius: 4px;
-        background: var(--surface);
-        color: var(--ink-soft);
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 500;
-      }
-      .sheet-stage {
-        padding: 18px;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--border);
         border-radius: 10px;
-        background: var(--muted);
+        background: var(--card);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
       }
-      .mini-sheet {
-        max-width: 420px;
-        margin: 0 auto;
-        padding: 22px 24px;
-        border: 1px solid var(--hairline);
-        border-radius: 0;
-        background: var(--surface);
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.05);
+      .dock .sep {
+        width: 1px;
+        height: 20px;
+        margin: 0 4px;
+        background: var(--border);
       }
-      .mini-head {
+
+      .demo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 20px;
+        align-items: start;
+      }
+      .copy-field {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card);
+      }
+      .copy-field.on {
+        background: var(--accent);
+      }
+      .copy-field .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 40px;
+        padding: 0 6px 0 16px;
+      }
+      .copy-field .bar span {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--muted-foreground);
+      }
+      .copy-field .bar .btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+      }
+      .copy-field p {
+        margin: 0;
+        padding: 0 16px 14px;
+        font-size: 14px;
+        line-height: 1.625;
+      }
+      .copy-failed {
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--bad);
+      }
+
+      .stage {
+        padding: 24px;
+        border-radius: 10px;
+        background: var(--background);
+      }
+      .sheet {
+        padding: 28px 32px;
+        border: 1px solid var(--sheet-line);
+        background: var(--sheet-paper);
+        color: var(--sheet-ink);
+      }
+      .sheet-head {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 14px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--hairline);
+        gap: 24px;
       }
-      .mini-head h3 {
+      .sheet-name {
         margin: 0;
-        font-family: var(--cn);
-        font-size: 22px;
+        font-size: 32px;
+        line-height: 1.25;
         font-weight: 700;
-        line-height: 1.15;
       }
-      .mini-head .role {
-        margin-top: 6px;
-        font-size: 14px;
+      .sheet-role {
+        margin: 4px 0 0;
+        font-size: 16px;
         font-weight: 600;
-        color: var(--accent);
+        color: var(--sheet-accent);
       }
-      .mini-avatar {
-        flex: none;
-        width: 48px;
-        height: 48px;
-        border: 1px solid var(--hairline);
-        background: var(--surface-soft);
-      }
-      .mini-meta {
-        margin-top: 10px;
+      .sheet-meta {
+        margin: 16px 0 0;
         font-size: 12px;
-        color: var(--ink-faint);
+        color: var(--sheet-ink-faint);
       }
-      .mini-section {
-        margin-top: 16px;
+      .sheet-avatar {
+        flex: none;
+        width: 72px;
+        height: 72px;
+        border: 1px solid var(--sheet-line);
+        background: var(--background);
       }
-      .mini-section h4 {
-        margin: 0 0 8px;
-        padding-bottom: 6px;
-        border-bottom: 1px solid var(--hairline);
-        font-size: 13px;
+      .sheet-section {
+        margin: 32px 0 16px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--sheet-rule);
+        font-size: 16px;
         font-weight: 700;
-        letter-spacing: 0.04em;
       }
-      .mini-section p {
+      .sheet-body {
         margin: 0;
         font-size: 13px;
-        color: var(--ink-soft);
-        line-height: 1.55;
+        line-height: 1.7;
+        color: var(--sheet-ink-soft);
       }
       .hl {
-        color: var(--accent);
         font-weight: 700;
+        color: var(--sheet-accent);
       }
       .tech {
-        font-family: var(--mono);
-        font-size: 0.9em;
+        font-family: ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+        font-size: 0.84em;
         font-weight: 600;
-        color: var(--primary-strong);
+        color: var(--sheet-tech);
       }
-      html.dark .tech {
-        color: #d3d8dc;
-      }
-      .code {
-        margin-top: 12px;
-        padding: 14px 16px;
-        border-radius: 8px;
-        background: var(--code-bg);
-        color: var(--paper);
-        font-family: var(--mono);
-        font-size: 12.5px;
-      }
-      .marks {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 24px;
-        align-items: end;
-      }
-      .mark-item {
-        text-align: center;
-      }
-      .mark-item small {
-        display: block;
-        margin-top: 8px;
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--ink-muted);
-      }
-      .lockup-boards {
-        display: grid;
-        gap: 12px;
-      }
-      .lockup-board {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 18px 20px;
-        border-radius: 12px;
-        border: 1px solid var(--hairline);
-      }
-      .lockup-board--light {
-        background: #ffffff;
-        color: #111827;
-      }
-      .lockup-board--dark {
-        background: #0b0d12;
-        color: #e8eaef;
-        border-color: rgba(232, 234, 239, 0.2);
-      }
-      .lockup-board span {
-        font-family: var(--cn);
-        font-size: 28px;
-        font-weight: 600;
-        letter-spacing: 0;
-      }
+
       footer {
-        margin-top: 28px;
-        font-family: var(--mono);
+        margin-top: 24px;
         font-size: 12px;
-        color: var(--ink-muted);
+        line-height: 18px;
+        color: var(--muted-foreground);
       }
       footer a {
-        color: var(--accent);
-      }
-      @media (max-width: 720px) {
-        .type-row article {
-          grid-template-columns: 1fr;
-        }
+        color: var(--link);
       }
     </style>
   </head>
@@ -412,272 +453,253 @@
     <div class="page">
       <header>
         <div>
-          <div class="lockup" aria-label="陈泽辉">
-            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="4" y="4" width="56" height="56" rx="14" fill="#00696E" />
-              <rect x="16" y="17" width="16" height="6" rx="3" fill="#FFFFFF" />
-              <rect x="36" y="17" width="12" height="12" rx="3" fill="#FFFFFF" />
-              <rect x="16" y="35" width="32" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85" />
-              <rect x="16" y="43" width="22" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7" />
-            </svg>
-            <span>陈泽辉</span>
-          </div>
-          <h1>Brand preview</h1>
+          <img data-logo src="./logo.svg" height="40" alt="陈泽辉" />
+          <h1>设计规范预览</h1>
         </div>
-        <div class="meta-row">
-          <div class="meta">Primary · Resume sheet · Neutral gray</div>
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
-            <span class="light-only">Dark →</span>
-            <span class="dark-only">← Light</span>
-          </button>
+        <div class="header-side">
+          <div class="theme-switch" role="group" aria-label="外观">
+            <button type="button" data-theme="light">浅色</button>
+            <button type="button" data-theme="dark">深色</button>
+          </div>
+          <div class="meta">品牌青只给标志和纸面分隔线 · 字用深一档 · 当前项用灰 · 打印永远白纸</div>
         </div>
       </header>
 
       <section>
-        <h2>Brand mark · Resume sheet</h2>
+        <h2>标志</h2>
+        <p class="meta" style="margin: -8px 0 16px">
+          一页简历打勾：倾斜的青色纸面，两行字加一个勾。色值是 Boss 直聘同款青 #1DB3B5，深浅两种底上都一样。
+        </p>
         <div class="marks">
-          <div class="mark-item">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="4" y="4" width="56" height="56" rx="14" fill="#00696E" />
-              <rect x="16" y="17" width="16" height="6" rx="3" fill="#FFFFFF" />
-              <rect x="36" y="17" width="12" height="12" rx="3" fill="#FFFFFF" />
-              <rect x="16" y="35" width="32" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85" />
-              <rect x="16" y="43" width="22" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7" />
-            </svg>
-            <small>64 · default</small>
-          </div>
-          <div class="mark-item">
-            <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="4" y="4" width="56" height="56" rx="14" fill="#00696E" />
-              <rect x="16" y="17" width="16" height="6" rx="3" fill="#FFFFFF" />
-              <rect x="36" y="17" width="12" height="12" rx="3" fill="#FFFFFF" />
-              <rect x="16" y="35" width="32" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85" />
-              <rect x="16" y="43" width="22" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7" />
-            </svg>
-            <small>32 · favicon</small>
-          </div>
-          <div class="mark-item">
-            <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="4" y="4" width="56" height="56" rx="14" fill="#00696E" />
-              <rect x="16" y="17" width="16" height="6" rx="3" fill="#FFFFFF" />
-              <rect x="36" y="17" width="12" height="12" rx="3" fill="#FFFFFF" />
-              <rect x="16" y="35" width="32" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85" />
-              <rect x="16" y="43" width="22" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7" />
-            </svg>
-            <small>16 · compact</small>
-          </div>
+          <div><img src="./mark.svg" width="64" height="64" alt="" /><small>64</small></div>
+          <div><img src="./mark.svg" width="32" height="32" alt="" /><small>32 · 浏览器标签</small></div>
+          <div><img src="./mark.svg" width="16" height="16" alt="" /><small>16</small></div>
+        </div>
+        <div class="lockups">
+          <div style="background: var(--card)"><img data-logo src="./logo.svg" height="48" alt="" /></div>
+          <div style="background: var(--background)"><img data-logo src="./logo.svg" height="48" alt="" /></div>
+        </div>
+        <h3>启动画面</h3>
+        <div class="boot">
+          <img data-boot src="./mark-loading.svg" width="48" height="48" alt="" />
+          <button type="button" class="btn" data-boot-replay>重播</button>
         </div>
       </section>
 
       <section>
-        <h2>Logo lockup</h2>
-        <div class="lockup-boards">
-          <div class="lockup-board lockup-board--light">
-            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="4" y="4" width="56" height="56" rx="14" fill="#00696E" />
-              <rect x="16" y="17" width="16" height="6" rx="3" fill="#FFFFFF" />
-              <rect x="36" y="17" width="12" height="12" rx="3" fill="#FFFFFF" />
-              <rect x="16" y="35" width="32" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85" />
-              <rect x="16" y="43" width="22" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7" />
-            </svg>
-            <span>陈泽辉</span>
-          </div>
-          <div class="lockup-board lockup-board--dark">
-            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="4" y="4" width="56" height="56" rx="14" fill="#00696E" />
-              <rect x="16" y="17" width="16" height="6" rx="3" fill="#FFFFFF" />
-              <rect x="36" y="17" width="12" height="12" rx="3" fill="#FFFFFF" />
-              <rect x="16" y="35" width="32" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85" />
-              <rect x="16" y="43" width="22" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7" />
-            </svg>
-            <span>陈泽辉</span>
+        <h2>颜色</h2>
+        <div class="hero">
+          <i data-var="brand"></i>
+          <div>
+            <div class="hero-name">品牌青 brand<code></code></div>
+            <p>
+              标志的底色和纸面栏目下的分隔线用它。它在白底上只有 2.6:1，不当字色；浅色下的字、链接和聚焦框用深一档的
+              primary，深色下字直接用品牌青。
+            </p>
           </div>
         </div>
+        <h3>工具界面：从底色到字色</h3>
+        <div class="ramp">
+          <div class="swatch">
+            <i data-var="background"></i>
+            <div>background 页面底<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="card"></i>
+            <div>card 工具条、复制块<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="accent"></i>
+            <div>accent 悬停、停留<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="selected"></i>
+            <div>selected 当前页<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="border"></i>
+            <div>border 线<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="primary-soft"></i>
+            <div>primary-soft 选区<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="primary"></i>
+            <div>primary 主按钮<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="link"></i>
+            <div>link 链接、ring<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="muted-foreground"></i>
+            <div>muted-foreground 次要字<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="foreground"></i>
+            <div>foreground 正文<code></code></div>
+          </div>
+        </div>
+        <h3>简历纸面</h3>
+        <div class="ramp">
+          <div class="swatch">
+            <i data-var="sheet-paper"></i>
+            <div>sheet-paper 纸<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="sheet-rule"></i>
+            <div>sheet-rule 分隔线<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="sheet-accent"></i>
+            <div>sheet-accent 职位、重点<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="sheet-tech"></i>
+            <div>sheet-tech 技术词<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="sheet-ink-faint"></i>
+            <div>sheet-ink-faint 小字<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="sheet-ink-soft"></i>
+            <div>sheet-ink-soft 纸面正文<code></code></div>
+          </div>
+          <div class="swatch">
+            <i data-var="sheet-ink"></i>
+            <div>sheet-ink 标题<code></code></div>
+          </div>
+        </div>
+        <p class="meta" style="margin: 12px 0 0">
+          打印压过深色：分隔线 #087A7C，职位和重点 #066163，技术词 #033C3E，纸面正文 #374151。
+        </p>
+      </section>
+
+      <section class="type">
+        <h2>字号</h2>
+        <article>
+          <code>姓名 · 32 / 700</code>
+          <div style="font-size: 32px; line-height: 1.25; font-weight: 700">陈泽辉</div>
+        </article>
+        <article>
+          <code>栏目、职位 · 16 / 700</code>
+          <div style="font-size: 16px; line-height: 24px; font-weight: 700">工作经历</div>
+        </article>
+        <article>
+          <code>按钮、复制块 · 14</code>
+          <div style="font-size: 14px; line-height: 22px">带 20 人前端团队，自研画布与表单引擎。</div>
+        </article>
+        <article>
+          <code>纸面正文 · 13 / 1.7</code>
+          <div style="font-size: 13px; line-height: 1.7; color: var(--muted-foreground)">
+            把低代码平台的表单渲染从 1.8 秒压到 0.4 秒。
+          </div>
+        </article>
+        <article>
+          <code>时间、字段名 · 12</code>
+          <div style="font-size: 12px; line-height: 18px; color: var(--muted-foreground)">2019.07 – 至今 · 广州</div>
+        </article>
+        <article>
+          <code>技术词 · mono 0.84em</code>
+          <div style="font-size: 13px"><span class="tech">Vue 3</span> · <span class="tech">Vite</span></div>
+        </article>
       </section>
 
       <section>
-        <h2>Color palette</h2>
-        <p class="swatch-grid-label light-only">Light</p>
-        <p class="swatch-grid-label dark-only">Dark</p>
-        <div class="swatches light-only">
-          <div class="swatch">
-            <div class="chip" style="background: #00696e"></div>
-            <div class="info">primary<code>#00696E</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #d2e9ea"></div>
-            <div class="info">primary-soft · 选区<code>#D2E9EA</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #fafafa; border-bottom: 1px solid #e5e5e5"></div>
-            <div class="info">background<code>#FAFAFA</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #ffffff; border-bottom: 1px solid #e5e5e5"></div>
-            <div class="info">card<code>#FFFFFF</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #f5f5f5"></div>
-            <div class="info">muted<code>#F5F5F5</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #f0f0f0"></div>
-            <div class="info">accent · 悬停<code>#F0F0F0</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #e4e4e4"></div>
-            <div class="info">selected · 当前项<code>#E4E4E4</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #e5e5e5"></div>
-            <div class="info">border<code>#E5E5E5</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #1f1f1f"></div>
-            <div class="info">foreground<code>#1F1F1F</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #444746"></div>
-            <div class="info">muted-foreground<code>#444746</code></div>
-          </div>
-        </div>
-        <div class="swatches dark-only">
-          <div class="swatch">
-            <div class="chip" style="background: #0e7f84"></div>
-            <div class="info">primary · 按钮<code>#0E7F84</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #6cb8bc"></div>
-            <div class="info">link · ring<code>#6CB8BC</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #1d4547"></div>
-            <div class="info">primary-soft · 选区<code>#1D4547</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #131314"></div>
-            <div class="info">background<code>#131314</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #1e1f20"></div>
-            <div class="info">card<code>#1E1F20</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #282a2c"></div>
-            <div class="info">popover<code>#282A2C</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #333537"></div>
-            <div class="info">accent · 悬停<code>#333537</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #3a3c3e"></div>
-            <div class="info">selected · 当前项<code>#3A3C3E</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #444746"></div>
-            <div class="info">border<code>#444746</code></div>
-          </div>
-          <div class="swatch">
-            <div class="chip" style="background: #e3e3e3"></div>
-            <div class="info">foreground<code>#E3E3E3</code></div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2>Typography</h2>
-        <div class="type-row">
-          <article>
-            <div class="token">sheet-name</div>
-            <div style="font-size: 2.8rem; font-weight: 700; line-height: 1.15">陈泽辉</div>
-          </article>
-          <article>
-            <div class="token">sheet-section</div>
-            <div style="font-size: 18px; font-weight: 700">工作经历</div>
-          </article>
-          <article>
-            <div class="token">ui-title</div>
-            <div style="font-size: 16px; font-weight: 600">线上版</div>
-          </article>
-          <article>
-            <div class="token">ui-body</div>
-            <div style="font-size: 14px; color: var(--ink-soft)">
-              打印优先的中文技术简历：中性灰页底、白色纸面，纸面上保留青绿强调。
-            </div>
-          </article>
-          <article>
-            <div class="token">kbd</div>
-            <div><span class="kbd">G</span> <span class="kbd">O</span> <span class="kbd">?</span></div>
-          </article>
-          <article>
-            <div class="token">code</div>
-            <div class="code">--color-classic-accent: #00696E;</div>
-          </article>
-        </div>
-      </section>
-
-      <section>
-        <h2>Components</h2>
-        <div class="row" style="margin-bottom: 14px">
-          <span class="btn btn-primary">主按钮</span>
-          <span class="btn btn-current">简历</span>
-          <span class="btn btn-ghost">线上版</span>
-          <span class="btn btn-ghost">复制为 Markdown</span>
-          <span class="kbd">G</span><span class="kbd">O</span>
-        </div>
-        <div class="sheet-stage">
-          <div class="mini-sheet">
-            <div class="mini-head">
-              <div>
-                <h3>陈泽辉</h3>
-                <div class="role">前端负责人 / 前端架构师</div>
+        <h2>组件</h2>
+        <h3>工具条</h3>
+        <nav class="dock" aria-label="页面">
+          <a class="btn" aria-current="page">简历</a>
+          <a class="btn">线上版</a>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" class="btn">复制 Markdown</button>
+        </nav>
+        <div class="demo">
+          <div>
+            <h3 style="margin-top: 0">复制块</h3>
+            <div class="copy-field">
+              <div class="bar">
+                <span>工作内容</span>
+                <button type="button" class="btn" aria-label="复制工作内容">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="8" y="8" width="14" height="14" rx="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                </button>
               </div>
-              <div class="mini-avatar" aria-hidden="true"></div>
+              <p>负责集团前端架构和团队管理，主导低代码画布与表单引擎。</p>
             </div>
-            <div class="mini-meta">10 年+ 工作经验 · 广州</div>
-            <div class="mini-section">
-              <h4>个人优势</h4>
-              <p>
-                现任敬城集团前端负责人：带 <span class="hl">20 人</span>前端团队，自研
-                <span class="tech">Tenon</span> 画布与 <span class="tech">Forme</span> 表单引擎。
-              </p>
+            <div class="copy-field on" style="margin-top: 12px">
+              <div class="bar">
+                <span>工作业绩 · Tab 停着</span>
+                <button type="button" class="btn" aria-label="复制工作业绩">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </button>
+              </div>
+              <p>表单渲染从 1.8 秒压到 0.4 秒。</p>
             </div>
-            <div class="code light-only">--classic-accent: #00696E;</div>
-            <div class="code dark-only">
-              --classic-accent: #6cb8bc; /* active text */<br />--classic-accent-deep: #8ccdd0; /*
-              hover */
+            <div class="copy-failed">复制失败，按 Ctrl C</div>
+          </div>
+          <div>
+            <h3 style="margin-top: 0">纸面</h3>
+            <div class="stage">
+              <div class="sheet">
+                <div class="sheet-head">
+                  <div>
+                    <p class="sheet-name">陈泽辉</p>
+                    <p class="sheet-role">前端负责人 / 前端架构师</p>
+                    <p class="sheet-meta">10 年+ 工作经验 · 广州</p>
+                  </div>
+                  <div class="sheet-avatar" aria-hidden="true"></div>
+                </div>
+                <div class="sheet-section">个人优势</div>
+                <p class="sheet-body">
+                  现任敬城集团前端负责人：带 <span class="hl">20 人</span>前端团队，自研
+                  <span class="tech">Tenon</span> 画布与 <span class="tech">Forme</span> 表单引擎。
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <footer>
-        DESIGN.md:
-        <a href="../DESIGN.md">DESIGN.md</a>
-        · Assets:
-        <a href="./mark.svg">mark.svg</a>
-        ·
-        <a href="./logo.svg">logo.svg</a>
+        规范：<a href="../DESIGN.md">DESIGN.md</a> · 资源：<a href="./mark.svg">mark.svg</a> ·
+        <a href="./mark-loading.svg">mark-loading.svg</a>（启动画面用） · <a href="./logo.svg">logo.svg</a> ·
+        <a href="./logo-dark.svg">logo-dark.svg</a>（深色底用）
       </footer>
     </div>
     <script>
-      (function () {
-        var root = document.documentElement
-        var btn = document.getElementById('theme-toggle')
-        var params = new URLSearchParams(location.search)
-        var startDark = params.get('theme') === 'dark'
-        function apply(dark) {
-          root.classList.toggle('dark', dark)
-          if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false')
+      /** 默认跟系统；地址带 ?theme=dark 或 ?theme=light 时按地址，方便截图和发链接 */
+      function applyTheme(theme) {
+        const root = document.documentElement
+        root.classList.toggle('dark', theme === 'dark')
+        for (const button of document.querySelectorAll('[data-theme]'))
+          button.setAttribute('aria-pressed', String(button.dataset.theme === theme))
+        for (const img of document.querySelectorAll('[data-logo]'))
+          img.src = theme === 'dark' ? './logo-dark.svg' : './logo.svg'
+        for (const swatch of document.querySelectorAll('[data-var]')) {
+          const value = getComputedStyle(root).getPropertyValue(`--${swatch.dataset.var}`).trim()
+          swatch.style.background = value
+          swatch.nextElementSibling.querySelector('code').textContent = value
         }
-        apply(startDark)
-        if (btn) {
-          btn.addEventListener('click', function () {
-            apply(!root.classList.contains('dark'))
-          })
-        }
-      })()
+      }
+      for (const button of document.querySelectorAll('[data-theme]'))
+        button.addEventListener('click', () => {
+          history.replaceState(null, '', `?theme=${button.dataset.theme}`)
+          applyTheme(button.dataset.theme)
+        })
+      /** 进场只在图片加载时放一遍；换一个带时间戳的地址才会重新加载、从头放 */
+      const bootMark = document.querySelector('[data-boot]')
+      document.querySelector('[data-boot-replay]').addEventListener('click', () => {
+        bootMark.src = `./mark-loading.svg?${Date.now()}`
+      })
+      const asked = new URLSearchParams(location.search).get('theme')
+      applyTheme(asked ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
     </script>
   </body>
 </html>
