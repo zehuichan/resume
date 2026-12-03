@@ -1,8 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="陈泽辉简历 mark">
-  <title>陈泽辉简历 mark</title>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#00696E" />
-  <rect x="16" y="17" width="16" height="6" rx="3" fill="#FFFFFF" />
-  <rect x="36" y="17" width="12" height="12" rx="3" fill="#FFFFFF" />
-  <rect x="16" y="35" width="32" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85" />
-  <rect x="16" y="43" width="22" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="陈泽辉 mark">
+  <title>陈泽辉 mark</title>
+  <g transform="translate(16 16) scale(0.9) translate(-16 -16)">
+    <g transform="rotate(-6 16 16)">
+      <rect x="5" y="2" width="22" height="28" rx="5" fill="#1DB3B5" />
+      <rect x="9.5" y="7.5" width="7" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.7" />
+      <rect x="9.5" y="12" width="11" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.7" />
+      <path d="M10.5 20.5L14 24L21.5 16.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
 </svg>

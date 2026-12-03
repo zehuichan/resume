@@ -4,43 +4,90 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/resume/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- 路由就绪后由对应页面的元数据覆盖 -->
     <meta name="description" content="陈泽辉 · 前端负责人 / 前端架构师 · 20 人前端团队 · 前端基建、低代码与 AI 工程化" />
-    <meta name="theme-color" content="#ffffff" />
-    <script>
-      ;(function () {
-        var root = document.documentElement
-        root.dataset.resume = 'classic'
-
-        var systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
-        var theme = systemDark ? 'dark' : 'light'
-
-        root.dataset.theme = theme
-        root.classList.toggle('dark', theme === 'dark')
-        root.style.colorScheme = theme
-
-        var meta = document.querySelector('meta[name="theme-color"]')
-        if (meta) meta.content = theme === 'dark' ? '#191c1e' : '#ffffff'
-      })()
-    </script>
-    <!--
-      网页字体不挡首屏：先按 media="print" 加载（不阻塞渲染），到了再换成 all。
-      连不上 Google 的网络（例如国内）会卡到超时，挡着的话整页要白屏约 30 秒；不挡就先用系统中文字体显示。
-    -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      id="web-fonts"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191c1e" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="text/markdown" href="/resume/resume.md" title="陈泽辉的简历（Markdown）" />
     <title>陈泽辉 · 前端负责人</title>
-    <script type="module" crossorigin src="/resume/assets/index-apFH8Ndk.js"></script>
-    <link rel="stylesheet" crossorigin href="/resume/assets/index-D3aqDAKy.css">
+    <!-- 启动画面（规划 F5）：brand/mark-loading.svg 由 vite.config.ts 内联进 #startup，main.ts 挂载完第一页后删掉 -->
+    <style>#startup{pointer-events:none;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}#startup>svg{width:48px;height:48px}</style>
+    <noscript><style>#startup{display:none}</style></noscript>
+    <script type="module" crossorigin src="/resume/assets/index-DTlkJ9Jh.js"></script>
+    <link rel="stylesheet" crossorigin href="/resume/assets/index-CSlXKqzt.css">
   </head>
   <body>
+    <div id="startup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="陈泽辉 · 正在打开">
+  <title>陈泽辉 · 正在打开</title>
+  <!--
+    启动画面的标志。动画停下时的样子必须和 mark.svg 一模一样：改了 mark.svg 的图形，这里同步改。
+    类名和动画名都带 ml- 前缀：内联进页面时，这段 style 对整页生效。
+    前 400ms 什么都不画；400–1050ms 进场；之后勾每 1.6 秒擦掉重画，直到页面把它撤掉。
+  -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .ml-rise {
+        animation: ml-fade-in 100ms cubic-bezier(.25, .46, .45, .94) 400ms backwards, ml-rise 250ms cubic-bezier(.25, .46, .45, .94) 400ms backwards;
+      }
+      .ml-sheet { animation: ml-tilt 250ms cubic-bezier(.455, .03, .515, .955) 500ms backwards; }
+      .ml-line { animation: ml-line-in 200ms cubic-bezier(.25, .46, .45, .94) backwards; }
+      .ml-line-1 { animation-delay: 650ms; }
+      .ml-line-2 { animation-delay: 700ms; }
+      .ml-check {
+        stroke-dasharray: 1 2;
+        animation: ml-check-in 250ms cubic-bezier(.25, .46, .45, .94) 800ms both, ml-check-loop 1600ms 1050ms infinite;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ml-mark { animation: ml-appear 400ms steps(1, end) both; }
+    }
+    @keyframes ml-appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes ml-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* 起点的底边 16 + (3.5 + 15.1 × 0.85) × 0.9 ≈ 30.7，仍在 32×32 画布里，内联和当图片引用都不被裁 */
+    @keyframes ml-rise {
+      from { transform: translate(16px, 19.5px) scale(.85) translate(-16px, -16px); }
+      to { transform: translate(16px, 16px) scale(1) translate(-16px, -16px); }
+    }
+    /* 升到位后从竖直转到 -6°；ease-in-out 起步很慢，看起来是升完才转 */
+    @keyframes ml-tilt {
+      from { transform: translate(16px, 16px) rotate(0deg) translate(-16px, -16px); }
+      to { transform: translate(16px, 16px) rotate(-6deg) translate(-16px, -16px); }
+    }
+    /* 两行字从左端 x = 9.5 横向铺开 */
+    @keyframes ml-line-in {
+      from { transform: translate(9.5px, 0) scaleX(0) translate(-9.5px, 0); }
+      to { transform: translate(9.5px, 0) scaleX(1) translate(-9.5px, 0); }
+    }
+    /* 笔画长按 pathLength 记 1，虚线一段 1 实、2 空，偏移 0 时整笔可见；1.02 和 -1.02 让笔画完全落在空段里，不留圆头的点 */
+    @keyframes ml-check-in {
+      from { stroke-dashoffset: 1.02; }
+      to { stroke-dashoffset: 0; }
+    }
+    /* 偏移只减不增，一圈减 3（一个虚线周期），首尾画面相同，循环接得上 */
+    @keyframes ml-check-loop {
+      0%, 25% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.455, .03, .515, .955); }
+      55% { stroke-dashoffset: -1.02; animation-timing-function: linear; }
+      62.5% { stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.455, .03, .515, .955); }
+      100% { stroke-dashoffset: -3; }
+    }
+  </style>
+  <g class="ml-mark" transform="translate(16 16) scale(0.9) translate(-16 -16)">
+    <g class="ml-rise">
+      <g class="ml-sheet" transform="rotate(-6 16 16)">
+        <rect x="5" y="2" width="22" height="28" rx="5" fill="#1DB3B5" />
+        <rect class="ml-line ml-line-1" x="9.5" y="7.5" width="7" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.7" />
+        <rect class="ml-line ml-line-2" x="9.5" y="12" width="11" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.7" />
+        <path class="ml-check" d="M10.5 20.5L14 24L21.5 16.5" pathLength="1" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+</svg></div>
     <div id="app"></div>
+    <noscript><a href="/resume/resume.md">陈泽辉的简历（Markdown）</a></noscript>
   </body>
 </html>
