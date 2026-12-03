@@ -3,8 +3,8 @@ vibe-harness-profile: 1
 project: resume
 commands:
   install: pnpm install --frozen-lockfile
-  focused-test: pnpm exec vitest run <target>
-  full-test: pnpm test:run
+  focused-test: none
+  full-test: none
   coverage: none
   typecheck: pnpm exec vue-tsc --noEmit -p tsconfig.app.json && pnpm exec vue-tsc --noEmit -p tsconfig.node.json
   lint: none
@@ -46,17 +46,17 @@ Map each kind of change to the narrowest evidence that would fail for its regres
 
 | Change touches | Required evidence |
 |---|---|
-| Source behavior | `commands.focused-test` on the owning tests |
+| Source behavior | `commands.typecheck`, then a look in `pnpm dev`; the repository has no unit tests |
 | Public types or exports | `commands.typecheck`, then `commands.build` |
 | Documentation | `commands.docs-check` and `git diff --check` |
-| User-visible output | The view tests `src/views/classic/classic-view.test.ts` and `src/views/online/online-view.test.ts`, the export tests `src/shared/lib/resume-markdown.test.ts` and `src/shared/lib/online-resume-copy.test.ts`, and a keyboard-only pass in `pnpm dev` for shortcut changes |
+| User-visible output | `commands.build`, then a look in `pnpm dev`, with a Tab / Enter pass for focus or control changes; for `resume.md`, check `dist/resume.md` after the build |
 | Build, packaging, or entry points | `commands.build`, then `commands.bench` (first-screen size budget), then a smoke run with `pnpm preview` |
 | Visual tokens or colors | `commands.docs-check` with no new warnings, and the matching change in `brand/preview.html` |
 
 ## Hooks and CI
 
-No local git hooks are configured. `.github/workflows/deploy.yml` runs on pushes to `main` and on manual dispatch, on `ubuntu-latest` with Node 22: `pnpm install --frozen-lockfile`, `pnpm run test:run`, `pnpm run build`, and `pnpm run budget`, then publishes `dist` to the `gh-pages` branch. No workflow runs on pull requests, so `commands.full-test`, `commands.build`, and `commands.bench` must pass locally before pushing.
+No local git hooks are configured. `.github/workflows/deploy.yml` runs on pushes to `main` and on manual dispatch, on `ubuntu-latest` with Node 22: `pnpm install --frozen-lockfile`, `pnpm run build`, and `pnpm run budget`, then publishes `dist` to the `gh-pages` branch. No workflow runs on pull requests, so `commands.build` and `commands.bench` must pass locally before pushing.
 
 ## Project-specific rules
 
-The rules outside the managed block in [AGENTS.md](../AGENTS.md) apply: content lives only in `src/views/classic/data`, shortcuts only in the command table `src/shared/commands/commands.ts`, and colors only in `src/shared/styles/ui.css` and `src/views/classic/styles/resume.css`. Simplification work must not merge these single sources back into pages. Requirement changes start in [docs/规划.md](../docs/规划.md), and visual changes in [DESIGN.md](../DESIGN.md). Commits use conventional commits, one change per commit.
+The rules outside the managed block in [AGENTS.md](../AGENTS.md) apply: content lives only in `src/resume/data.ts`, the keyboard is the browser's own Tab / Enter, and colors only in `src/styles.css`. Simplification work must not merge these single sources back into pages. Requirement changes start in [docs/规划.md](../docs/规划.md), and visual changes in [DESIGN.md](../DESIGN.md). Commits use conventional commits, one change per commit.
