@@ -10,7 +10,7 @@ commands:
   lint: none
   format: none
   build: pnpm build
-  docs-check: pnpm --package=@google/design.md@0.4.0 dlx designmd lint DESIGN.md
+  docs-check: pnpm run lint:design
   e2e: none
   bench: pnpm run budget
   change-scope: git diff --name-status <base>...HEAD
@@ -50,8 +50,8 @@ Map each kind of change to the narrowest evidence that would fail for its regres
 | Public types or exports | `commands.typecheck`, then `commands.build` |
 | Documentation | `commands.docs-check` and `git diff --check` |
 | User-visible output | `commands.build`, then a look in `pnpm dev`, with a Tab / Enter pass for focus or control changes; for `resume.md`, check `dist/resume.md` after the build |
-| Build, packaging, or entry points | `commands.build`, then `commands.bench` (first-screen size budget), then a smoke run with `pnpm preview` |
-| Visual tokens or colors | `commands.docs-check` with no new warnings, and the matching change in `brand/preview.html` |
+| Build, packaging, or entry points | `pnpm run check` (build, then the first-screen size budget), then a smoke run with `pnpm preview` |
+| Visual tokens or colors | `commands.docs-check` with no new warnings, and the matching change in `src/style.css` and `brand/preview.html` |
 
 ## Hooks and CI
 
@@ -59,4 +59,4 @@ No local git hooks are configured. `.github/workflows/deploy.yml` runs on pushes
 
 ## Project-specific rules
 
-The rules outside the managed block in [AGENTS.md](../AGENTS.md) apply: content lives only in `src/resume/data.ts`, the keyboard is the browser's own Tab / Enter, and colors only in `src/styles.css`. Simplification work must not merge these single sources back into pages. Requirement changes start in [docs/规划.md](../docs/规划.md), and visual changes in [DESIGN.md](../DESIGN.md). Commits use conventional commits, one change per commit.
+The rules outside the managed block in [AGENTS.md](../AGENTS.md) apply, including its map of which file owns which change: content lives only in `content/resume.ts`, colors and type sizes only in `src/style.css`, and the keyboard is the browser's own Tab / Enter. Simplification work must not merge these single sources back into pages. Visual changes update [DESIGN.md](../DESIGN.md) in the same change. Commits use conventional commits, one change per commit.
