@@ -1,5 +1,5 @@
 /**
- * 带标记的正文：`==重点==` 强调色加粗，`` `技术词` `` 等宽，`**加重**` 加粗。
+ * 带标记的正文：`==重点==` 主色加粗，`` `技术词` `` 等宽，`**加重**` 加粗。
  * 线上版去掉标记，Markdown 把 `==重点==` 写成加粗。
  */
 export type Rich = string
@@ -17,7 +17,7 @@ export interface Resume {
   summary: Rich
   skills: Skill[]
   companies: Company[]
-  /** 简历上按这个顺序排；线上版和 Markdown 也是 */
+  /** 数组顺序就是简历、线上版和 Markdown 里的顺序 */
   projects: Project[]
   openSource: OpenSource[]
   education: Education[]
@@ -55,8 +55,8 @@ export interface Project {
   href?: string
   role: string
   period: string
-  /** 简历上怎么出现：`full` 写四条要点，`brief` 只写一行结果，`none` 只进线上版 */
-  paper: 'full' | 'brief' | 'none'
+  /** `full`：简历上写背景、做法、结果、收获四条；`brief`：只写一行结果；`online-only`：只进线上版 */
+  show: 'full' | 'brief' | 'online-only'
   scene: Rich
   action: Rich
   result: Rich

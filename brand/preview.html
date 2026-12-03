@@ -5,62 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>陈泽辉 · 设计规范预览</title>
     <link rel="icon" href="./mark.svg" />
-    <!-- 令牌和 src/styles.css（工具界面和纸面 sheet-*）一一对应；改一处同时改这里 -->
+    <!-- 令牌和 src/style.css 一一对应；改一处同时改这里 -->
     <style>
       :root {
-        --brand: #1db3b5;
-
-        --background: #fafafa;
-        --foreground: #1f1f1f;
-        --card: #ffffff;
-        --muted-foreground: #444746;
-        --border: #e5e5e5;
-        --ring: #087a7c;
-
-        --primary: #087a7c;
-        --primary-foreground: #ffffff;
-        --primary-soft: #d6f1f2;
-        --link: #087a7c;
-        --accent: #f0f0f0;
+        --page: #fafafa;
+        --surface: #ffffff;
+        --hover: #f0f0f0;
         --selected: #e4e4e4;
-        --selected-foreground: #1f1f1f;
-        --bad: #b3261e;
-
-        --sheet-paper: #ffffff;
-        --sheet-ink: #111827;
-        --sheet-ink-soft: #5b6472;
-        --sheet-ink-faint: #6b7280;
-        --sheet-accent: #087a7c;
-        --sheet-rule: #1db3b5;
-        --sheet-tech: #065254;
-        --sheet-line: rgba(17, 24, 39, 0.1);
+        --line: #e5e5e5;
+        --ink: #1f1f1f;
+        --ink-soft: #444746;
+        --ink-faint: #6b6b6b;
+        --primary: #087a7c;
+        --primary-soft: #d6f1f2;
+        --brand: #1db3b5;
         color-scheme: light;
       }
       .dark {
-        --background: #131314;
-        --foreground: #e3e3e3;
-        --card: #1e1f20;
-        --muted-foreground: #c4c7c5;
-        --border: #444746;
-        --ring: #1db3b5;
-
-        --primary: #087a7c;
-        --primary-foreground: #ffffff;
-        --primary-soft: #164344;
-        --link: #1db3b5;
-        --accent: #333537;
+        --page: #131314;
+        --surface: #1e1f20;
+        --hover: #333537;
         --selected: #3a3c3e;
-        --selected-foreground: #e3e3e3;
-        --bad: #f2b8b5;
-
-        --sheet-paper: #191c1e;
-        --sheet-ink: #e4e7e9;
-        --sheet-ink-soft: #b2b9bf;
-        --sheet-ink-faint: #858d94;
-        --sheet-accent: #1db3b5;
-        --sheet-rule: #1b6062;
-        --sheet-tech: #d3d8dc;
-        --sheet-line: #30353a;
+        --line: #444746;
+        --ink: #e3e3e3;
+        --ink-soft: #c4c7c5;
+        --ink-faint: #9e9e9e;
+        --primary: #1db3b5;
+        --primary-soft: #164344;
+        --brand: #1b6062;
         color-scheme: dark;
       }
     </style>
@@ -73,8 +45,8 @@
         font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
         font-size: 14px;
         line-height: 22px;
-        color: var(--foreground);
-        background: var(--background);
+        color: var(--ink);
+        background: var(--page);
       }
       ::selection {
         background: var(--primary-soft);
@@ -94,7 +66,7 @@
         justify-content: space-between;
         gap: 16px;
         padding-bottom: 20px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--line);
       }
       h1 {
         margin: 8px 0 0;
@@ -105,7 +77,7 @@
       .meta {
         font-size: 12px;
         line-height: 18px;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
       }
       .header-side {
         display: flex;
@@ -116,9 +88,9 @@
       .theme-switch {
         display: inline-flex;
         padding: 2px;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 6px;
-        background: var(--background);
+        background: var(--page);
       }
       .theme-switch button {
         height: 28px;
@@ -129,20 +101,20 @@
         font: inherit;
         font-size: 12px;
         line-height: 18px;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
         cursor: pointer;
       }
       .theme-switch button[aria-pressed='true'] {
         background: var(--selected);
-        color: var(--selected-foreground);
+        color: var(--ink);
         font-weight: 500;
       }
       section {
         margin-top: 24px;
         padding: 20px 24px;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 10px;
-        background: var(--card);
+        background: var(--surface);
       }
       h2 {
         margin: 0 0 16px;
@@ -155,7 +127,7 @@
         font-size: 12px;
         line-height: 18px;
         font-weight: 500;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
       }
       h2 + h3 {
         margin-top: 0;
@@ -177,7 +149,7 @@
         margin-top: 8px;
         font-size: 11px;
         line-height: 16px;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
         text-align: center;
       }
       .lockups {
@@ -188,7 +160,7 @@
       }
       .lockups div {
         padding: 20px 24px;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 10px;
       }
       .boot {
@@ -196,9 +168,9 @@
         display: grid;
         place-items: center;
         height: 160px;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 10px;
-        background: var(--background);
+        background: var(--page);
       }
       .boot .btn {
         position: absolute;
@@ -210,7 +182,7 @@
         display: grid;
         grid-template-columns: 240px 1fr;
         overflow: hidden;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 10px;
       }
       .hero i {
@@ -230,13 +202,13 @@
         font-size: 13px;
         line-height: 20px;
         font-weight: 400;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
       }
       .hero p {
         margin: 4px 0 0;
         font-size: 13px;
         line-height: 20px;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
       }
       .ramp {
         display: grid;
@@ -245,13 +217,13 @@
       }
       .swatch {
         overflow: hidden;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 6px;
       }
       .swatch i {
         display: block;
         height: 56px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--line);
       }
       .swatch div {
         padding: 6px 10px 8px;
@@ -262,7 +234,7 @@
         display: block;
         font-size: 11px;
         line-height: 16px;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
       }
 
       .type article {
@@ -271,7 +243,7 @@
         gap: 16px;
         align-items: baseline;
         padding: 12px 0;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--line);
       }
       .type article:last-child {
         border-bottom: 0;
@@ -279,7 +251,7 @@
       .type code {
         font-size: 11px;
         line-height: 16px;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
       }
 
       .btn {
@@ -295,20 +267,20 @@
         font-size: 14px;
         line-height: 20px;
         font-weight: 500;
-        color: var(--muted-foreground);
+        color: var(--ink-soft);
         white-space: nowrap;
         cursor: pointer;
       }
       .btn:hover {
-        background: var(--accent);
-        color: var(--foreground);
+        background: var(--hover);
+        color: var(--ink);
       }
       .btn[aria-current='page'] {
         background: var(--selected);
-        color: var(--selected-foreground);
+        color: var(--ink);
       }
       .btn:focus-visible {
-        outline: 2px solid var(--ring);
+        outline: 2px solid var(--primary);
         outline-offset: 2px;
       }
       .dock {
@@ -316,16 +288,16 @@
         align-items: center;
         gap: 4px;
         padding: 4px;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 10px;
-        background: var(--card);
+        background: var(--surface);
         box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
       }
       .dock .sep {
         width: 1px;
         height: 20px;
         margin: 0 4px;
-        background: var(--border);
+        background: var(--line);
       }
 
       .demo {
@@ -335,117 +307,109 @@
         margin-top: 20px;
         align-items: start;
       }
-      .copy-field {
-        border: 1px solid var(--border);
+      .copy-block {
+        border: 1px solid var(--line);
         border-radius: 10px;
-        background: var(--card);
+        background: var(--surface);
       }
-      .copy-field.on {
-        background: var(--accent);
+      .copy-block.on {
+        background: var(--hover);
       }
-      .copy-field .bar {
+      .copy-block .bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
         height: 40px;
         padding: 0 6px 0 16px;
       }
-      .copy-field .bar span {
+      .copy-block .bar span {
         font-size: 12px;
         line-height: 18px;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
       }
-      .copy-field .bar .btn {
+      .copy-block .bar .btn {
         width: 32px;
         height: 32px;
         padding: 0;
       }
-      .copy-field p {
+      .copy-block p {
         margin: 0;
         padding: 0 16px 14px;
         font-size: 14px;
         line-height: 1.625;
       }
-      .copy-failed {
-        margin-top: 8px;
-        font-size: 12px;
-        line-height: 18px;
-        color: var(--bad);
-      }
-
       .stage {
         padding: 24px;
         border-radius: 10px;
-        background: var(--background);
+        background: var(--page);
       }
-      .sheet {
+      .resume {
         padding: 28px 32px;
-        border: 1px solid var(--sheet-line);
-        background: var(--sheet-paper);
-        color: var(--sheet-ink);
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
       }
-      .sheet-head {
+      .resume-head {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: 24px;
       }
-      .sheet-name {
+      .resume-name {
         margin: 0;
         font-size: 32px;
         line-height: 1.25;
         font-weight: 700;
       }
-      .sheet-role {
+      .resume-role {
         margin: 4px 0 0;
         font-size: 16px;
         font-weight: 600;
-        color: var(--sheet-accent);
+        color: var(--primary);
       }
-      .sheet-meta {
+      .resume-meta {
         margin: 16px 0 0;
         font-size: 12px;
-        color: var(--sheet-ink-faint);
+        color: var(--ink-faint);
       }
-      .sheet-avatar {
+      .resume-avatar {
         flex: none;
         width: 72px;
         height: 72px;
-        border: 1px solid var(--sheet-line);
-        background: var(--background);
+        border: 1px solid var(--line);
+        background: var(--page);
       }
-      .sheet-section {
+      .resume-section {
         margin: 32px 0 16px;
         padding-bottom: 8px;
-        border-bottom: 2px solid var(--sheet-rule);
+        border-bottom: 2px solid var(--brand);
         font-size: 16px;
-        font-weight: 700;
+        font-weight: 600;
       }
-      .sheet-body {
+      .resume-body {
         margin: 0;
         font-size: 13px;
         line-height: 1.7;
-        color: var(--sheet-ink-soft);
+        color: var(--ink-soft);
       }
       .hl {
         font-weight: 700;
-        color: var(--sheet-accent);
+        color: var(--primary);
       }
       .tech {
         font-family: ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
         font-size: 0.84em;
         font-weight: 600;
-        color: var(--sheet-tech);
       }
 
       footer {
         margin-top: 24px;
         font-size: 12px;
         line-height: 18px;
-        color: var(--muted-foreground);
+        color: var(--ink-faint);
       }
       footer a {
-        color: var(--link);
+        color: var(--primary);
       }
     </style>
   </head>
@@ -461,7 +425,7 @@
             <button type="button" data-theme="light">浅色</button>
             <button type="button" data-theme="dark">深色</button>
           </div>
-          <div class="meta">品牌青只给标志和纸面分隔线 · 字用深一档 · 当前项用灰 · 打印永远白纸</div>
+          <div class="meta">两页一套颜色 · 品牌青只给标志和栏目线 · 当前项用灰 · 打印永远白纸</div>
         </div>
       </header>
 
@@ -476,8 +440,8 @@
           <div><img src="./mark.svg" width="16" height="16" alt="" /><small>16</small></div>
         </div>
         <div class="lockups">
-          <div style="background: var(--card)"><img data-logo src="./logo.svg" height="48" alt="" /></div>
-          <div style="background: var(--background)"><img data-logo src="./logo.svg" height="48" alt="" /></div>
+          <div style="background: var(--surface)"><img data-logo src="./logo.svg" height="48" alt="" /></div>
+          <div style="background: var(--page)"><img data-logo src="./logo.svg" height="48" alt="" /></div>
         </div>
         <h3>启动画面</h3>
         <div class="boot">
@@ -492,114 +456,52 @@
           <i data-var="brand"></i>
           <div>
             <div class="hero-name">品牌青 brand<code></code></div>
-            <p>
-              标志的底色和纸面栏目下的分隔线用它。它在白底上只有 2.6:1，不当字色；浅色下的字、链接和聚焦框用深一档的
-              primary，深色下字直接用品牌青。
-            </p>
+            <p>标志的底色和栏目标题下的 2px 线。它在白底上只有 2.6:1，浅色下不当字色；字、链接和聚焦框用 primary。</p>
           </div>
         </div>
-        <h3>工具界面：从底色到字色</h3>
+        <h3>从底色到字色，简历和线上版共用</h3>
         <div class="ramp">
-          <div class="swatch">
-            <i data-var="background"></i>
-            <div>background 页面底<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="card"></i>
-            <div>card 工具条、复制块<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="accent"></i>
-            <div>accent 悬停、停留<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="selected"></i>
-            <div>selected 当前页<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="border"></i>
-            <div>border 线<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="primary-soft"></i>
-            <div>primary-soft 选区<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="primary"></i>
-            <div>primary 主按钮<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="link"></i>
-            <div>link 链接、ring<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="muted-foreground"></i>
-            <div>muted-foreground 次要字<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="foreground"></i>
-            <div>foreground 正文<code></code></div>
-          </div>
+          <div class="swatch"><i data-var="page"></i><div>page 页面底<code></code></div></div>
+          <div class="swatch"><i data-var="surface"></i><div>surface 简历纸、复制块、工具条<code></code></div></div>
+          <div class="swatch"><i data-var="hover"></i><div>hover 悬停、焦点<code></code></div></div>
+          <div class="swatch"><i data-var="selected"></i><div>selected 当前页<code></code></div></div>
+          <div class="swatch"><i data-var="line"></i><div>line 线<code></code></div></div>
+          <div class="swatch"><i data-var="primary-soft"></i><div>primary-soft 选区<code></code></div></div>
+          <div class="swatch"><i data-var="primary"></i><div>primary 链接、重点、聚焦<code></code></div></div>
+          <div class="swatch"><i data-var="ink-faint"></i><div>ink-faint 时间、字段名<code></code></div></div>
+          <div class="swatch"><i data-var="ink-soft"></i><div>ink-soft 正文<code></code></div></div>
+          <div class="swatch"><i data-var="ink"></i><div>ink 标题<code></code></div></div>
         </div>
-        <h3>简历纸面</h3>
-        <div class="ramp">
-          <div class="swatch">
-            <i data-var="sheet-paper"></i>
-            <div>sheet-paper 纸<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="sheet-rule"></i>
-            <div>sheet-rule 分隔线<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="sheet-accent"></i>
-            <div>sheet-accent 职位、重点<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="sheet-tech"></i>
-            <div>sheet-tech 技术词<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="sheet-ink-faint"></i>
-            <div>sheet-ink-faint 小字<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="sheet-ink-soft"></i>
-            <div>sheet-ink-soft 纸面正文<code></code></div>
-          </div>
-          <div class="swatch">
-            <i data-var="sheet-ink"></i>
-            <div>sheet-ink 标题<code></code></div>
-          </div>
-        </div>
-        <p class="meta" style="margin: 12px 0 0">
-          打印压过深色：分隔线 #087A7C，职位和重点 #066163，技术词 #033C3E，纸面正文 #374151。
-        </p>
+        <p class="meta" style="margin: 12px 0 0">打印压过深色、各深一档：栏目线 #087A7C，重点 #066163，正文 #333333，小字 #525252，线 #CCCCCC。</p>
       </section>
 
       <section class="type">
         <h2>字号</h2>
         <article>
-          <code>姓名 · 32 / 700</code>
-          <div style="font-size: 32px; line-height: 1.25; font-weight: 700">陈泽辉</div>
+          <code>text-name · 32 / 700</code>
+          <div style="font-size: 32px; line-height: 1.2; font-weight: 700">陈泽辉</div>
         </article>
         <article>
-          <code>栏目、职位 · 16 / 700</code>
-          <div style="font-size: 16px; line-height: 24px; font-weight: 700">工作经历</div>
+          <code>text-title · 24 / 600</code>
+          <div style="font-size: 24px; line-height: 1.3; font-weight: 600">线上版</div>
         </article>
         <article>
-          <code>按钮、复制块 · 14</code>
-          <div style="font-size: 14px; line-height: 22px">带 20 人前端团队，自研画布与表单引擎。</div>
+          <code>text-heading · 16 / 600</code>
+          <div style="font-size: 16px; line-height: 1.4; font-weight: 600">工作经历</div>
         </article>
         <article>
-          <code>纸面正文 · 13 / 1.7</code>
-          <div style="font-size: 13px; line-height: 1.7; color: var(--muted-foreground)">
+          <code>text-ui · 14</code>
+          <div style="font-size: 14px; line-height: 1.6">带 20 人前端团队，自研画布与表单引擎。</div>
+        </article>
+        <article>
+          <code>text-body · 13 / 1.7</code>
+          <div style="font-size: 13px; line-height: 1.7; color: var(--ink-soft)">
             把低代码平台的表单渲染从 1.8 秒压到 0.4 秒。
           </div>
         </article>
         <article>
-          <code>时间、字段名 · 12</code>
-          <div style="font-size: 12px; line-height: 18px; color: var(--muted-foreground)">2019.07 – 至今 · 广州</div>
+          <code>text-meta · 12</code>
+          <div style="font-size: 12px; line-height: 18px; color: var(--ink-faint)">2019.07 – 至今 · 广州</div>
         </article>
         <article>
           <code>技术词 · mono 0.84em</code>
@@ -619,7 +521,7 @@
         <div class="demo">
           <div>
             <h3 style="margin-top: 0">复制块</h3>
-            <div class="copy-field">
+            <div class="copy-block">
               <div class="bar">
                 <span>工作内容</span>
                 <button type="button" class="btn" aria-label="复制工作内容">
@@ -631,9 +533,9 @@
               </div>
               <p>负责集团前端架构和团队管理，主导低代码画布与表单引擎。</p>
             </div>
-            <div class="copy-field on" style="margin-top: 12px">
+            <div class="copy-block on" style="margin-top: 12px">
               <div class="bar">
-                <span>工作业绩 · Tab 停着</span>
+                <span>工作业绩 · 焦点在按钮上</span>
                 <button type="button" class="btn" aria-label="复制工作业绩">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5" />
@@ -642,22 +544,21 @@
               </div>
               <p>表单渲染从 1.8 秒压到 0.4 秒。</p>
             </div>
-            <div class="copy-failed">复制失败，按 Ctrl C</div>
           </div>
           <div>
-            <h3 style="margin-top: 0">纸面</h3>
+            <h3 style="margin-top: 0">简历</h3>
             <div class="stage">
-              <div class="sheet">
-                <div class="sheet-head">
+              <div class="resume">
+                <div class="resume-head">
                   <div>
-                    <p class="sheet-name">陈泽辉</p>
-                    <p class="sheet-role">前端负责人 / 前端架构师</p>
-                    <p class="sheet-meta">10 年+ 工作经验 · 广州</p>
+                    <p class="resume-name">陈泽辉</p>
+                    <p class="resume-role">前端负责人 / 前端架构师</p>
+                    <p class="resume-meta">10 年+ 工作经验 · 广州</p>
                   </div>
-                  <div class="sheet-avatar" aria-hidden="true"></div>
+                  <div class="resume-avatar" aria-hidden="true"></div>
                 </div>
-                <div class="sheet-section">个人优势</div>
-                <p class="sheet-body">
+                <div class="resume-section">个人优势</div>
+                <p class="resume-body">
                   现任敬城集团前端负责人：带 <span class="hl">20 人</span>前端团队，自研
                   <span class="tech">Tenon</span> 画布与 <span class="tech">Forme</span> 表单引擎。
                 </p>

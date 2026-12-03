@@ -10,11 +10,11 @@ function resumeMarkdown(): Plugin {
     name: 'resume-markdown',
     apply: 'build',
     async generateBundle() {
-      const [{ module: data }, { module: markdown }] = await Promise.all([
-        runnerImport<typeof import('./src/resume/data')>('./src/resume/data.ts', { configFile: false }),
-        runnerImport<typeof import('./src/resume/markdown')>('./src/resume/markdown.ts', { configFile: false })
+      const [{ module: content }, { module: markdown }] = await Promise.all([
+        runnerImport<typeof import('./content/resume')>('./content/resume.ts', { configFile: false }),
+        runnerImport<typeof import('./src/markdown')>('./src/markdown.ts', { configFile: false })
       ])
-      this.emitFile({ type: 'asset', fileName: 'resume.md', source: markdown.toMarkdown(data.resume, new Date()) })
+      this.emitFile({ type: 'asset', fileName: 'resume.md', source: markdown.toMarkdown(content.resume, new Date()) })
     }
   }
 }
@@ -41,10 +41,13 @@ export default defineConfig({
   plugins: [tailwindcss(), vue(), resumeMarkdown(), startupMark()],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@content': fileURLToPath(new URL('./content', import.meta.url))
     }
   },
   server: {
-    strictPort: true
+    strictPort: true,
+    // Agent 的草稿目录：Windows 上文件被占用时监听会抛 EBUSY 让开发服务器退出
+    watch: { ignored: ['**/.agent-scratch/**'] }
   }
 })

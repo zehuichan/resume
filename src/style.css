@@ -1,0 +1,137 @@
+/* 全站唯一的样式表。色值只写在这里，和 DESIGN.md 的 colors 一一对应；组件只用角色类名（bg-surface、text-ink-soft）。
+   顺序：浅色令牌 → 深色令牌（只在屏幕上）→ 打印令牌（最后，永远白纸深字）→ 主题映射 → 简历排版 → 打印规则。 */
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+
+  --page: #fafafa;
+  --surface: #ffffff;
+  --hover: #f0f0f0;
+  --selected: #e4e4e4;
+  --line: #e5e5e5;
+  --ink: #1f1f1f;
+  --ink-soft: #444746;
+  --ink-faint: #6b6b6b;
+  --primary: #087a7c;
+  --primary-soft: #d6f1f2;
+  /* 品牌青在白底上只有 2.6:1，只给栏目标题下的线，不当字色 */
+  --brand: #1db3b5;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #131314;
+    --surface: #1e1f20;
+    --hover: #333537;
+    --selected: #3a3c3e;
+    --line: #444746;
+    --ink: #e3e3e3;
+    --ink-soft: #c4c7c5;
+    --ink-faint: #9e9e9e;
+    --primary: #1db3b5;
+    --primary-soft: #164344;
+    --brand: #1b6062;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+
+    --page: #ffffff;
+    --ink-soft: #333333;
+    --ink-faint: #525252;
+    --primary: #066163;
+    --brand: #087a7c;
+    --line: #cccccc;
+  }
+}
+
+@theme {
+  --font-sans: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+
+  /* 字号六档，页面不写 text-[Npx] */
+  --text-meta: 12px;
+  --text-meta--line-height: 1.6;
+  --text-body: 13px;
+  --text-body--line-height: 1.7;
+  --text-ui: 14px;
+  --text-ui--line-height: 1.6;
+  --text-heading: 16px;
+  --text-heading--line-height: 1.4;
+  --text-title: 24px;
+  --text-title--line-height: 1.3;
+  --text-name: 32px;
+  --text-name--line-height: 1.2;
+
+  --radius-md: 6px;
+  --radius-xl: 10px;
+}
+
+/* 令牌随明暗变，类名只读变量，所以用 inline */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-brand: var(--brand);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--primary-soft);
+}
+
+/* 简历：A4 排版 */
+.resume-page {
+  page: resume;
+}
+
+.tech {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@page resume {
+  size: A4;
+  margin: 12mm 0;
+}
+
+@media print {
+  .resume-page * {
+    print-color-adjust: exact;
+  }
+
+  .resume-page .resume {
+    max-width: 184mm;
+    margin: 0 auto;
+    padding: 0 5mm;
+    border: none;
+  }
+
+  /* 最小字号 9pt：技术词按正文的 0.84 倍会掉到 9pt 以下 */
+  .resume-page .tech {
+    font-size: 9pt;
+  }
+
+  .break-avoid {
+    break-inside: avoid;
+  }
+}

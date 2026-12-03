@@ -217,7 +217,7 @@ export const resume: Resume = {
       name: '敬城集团前端基建主链路',
       role: '负责人 · 体系主导',
       period: '2025.09 - 至今',
-      paper: 'full',
+      show: 'full',
       scene:
         '20 人前端团队并行支撑集团后台、H5、小程序，各仓模板、组件、接口与测试各自维护，新仓反复从零搭建；全员用 Cursor 后，写法差异被成倍放大。',
       action:
@@ -231,7 +231,7 @@ export const resume: Resume = {
       href: 'https://tenon.gbuilderchina.com/',
       role: '架构主导',
       period: '2026.07 - 至今',
-      paper: 'full',
+      show: 'full',
       scene: '中后台表单、表格、流程页重复开发成本高；需要在现有 pro-code 体系内补上可视化搭建，不另起一套，并让 Agent 操作同一画布。',
       action:
         'Schema 协议先行，设计器、渲染器、物料与插件按协议解耦，拆成可独立发布的包；业务仓接入 `@tenon/plugin` 一行即可；Agent 经 MCP 读写同一份 Schema，写操作需人工审批。',
@@ -242,7 +242,7 @@ export const resume: Resume = {
       name: 'Forme 表单页面引擎',
       role: '架构主导',
       period: '2026.09 - 至今',
-      paper: 'full',
+      show: 'full',
       scene:
         '业务仓的列表与表单页依赖各仓自维护的 commonPage（`views/common/index.vue` 单文件 1400+ 行，tabs / tabs-form 各近千行），改一处要多仓同步。',
       action:
@@ -255,7 +255,7 @@ export const resume: Resume = {
       name: 'GeorgeGroup Agent Skills · AI 编码基建',
       role: '独立主导',
       period: '2025.09 - 至今',
-      paper: 'full',
+      show: 'full',
       scene: '集团 all in AI，研发全员配备 `Cursor`；CRUD 产出变快，但目录、写法与自测各凭习惯，难以直接合入生产。',
       action:
         '把提示词做成可安装 Skills：`vue-vben-crud` 管 CRUD 骨架，组件实践、UI 自测、第一性原理评审各成一项；E2E SOP 随 `create-e2e` 下发，回归统一走 Playwright；配套 AI-Coding 技术分享推广到全员。',
@@ -266,7 +266,7 @@ export const resume: Resume = {
       name: '中视 ETC 一站式发行平台',
       role: '前端负责',
       period: '2020.09 - 2022.10',
-      paper: 'full',
+      show: 'full',
       scene: '全国 ETC 发行平台对接多省发行方，客货车发行、通行扣费、售后与车主服务压在同一套后台。',
       action:
         '负责选型与框架搭建，把请求、字典、菜单权限重构为公共基础层；高频控件基于 `element-ui` 做成业务组件库发布私服，同期建立 Code Review 规范。',
@@ -277,7 +277,7 @@ export const resume: Resume = {
       name: 'Flowgram 审批流设计器',
       role: '独立主导',
       period: '2026.10 - 至今',
-      paper: 'brief',
+      show: 'brief',
       scene: '审批流程（发起、审批、抄送、条件、结束）原由 EasyProcess 设计器承载，存量流程数据需要直接沿用。',
       action: '迁入 EasyProcess 的递归渲染、条件分支、校验角标与平移缩放；节点配置、人员、部门与持久化交给宿主，设计器只负责画布。',
       result: '文档结构兼容 EasyProcess JSON，存量流程直接读取；包结构对齐 Vue Flow，core 与背景、控件、缩略图分包，全套发布私服。'
@@ -286,7 +286,7 @@ export const resume: Resume = {
       name: '和林国际物流信息管理系统',
       role: '架构主导',
       period: '2023.07 - 2025.08',
-      paper: 'brief',
+      show: 'brief',
       scene: '国际物流全链路系统，前端同时覆盖后台重表单流转与公众号下单查货。',
       action: '从零定 `vue3` 技术栈与组件分层，请求、权限、表单、字典先做成基础层，业务流程再往上叠。',
       result: '基础层先行的 `vue3` 架构支撑下单、配载、订舱、清关、派送、签收、财务 ==7 大模块==稳定运行，用户端与管理端共用组件持续迭代。'
@@ -295,7 +295,7 @@ export const resume: Resume = {
       name: '广东科技成果转移转化中心线上平台',
       role: '整站负责 · 前端主程',
       period: '2022.11 - 2023.06',
-      paper: 'brief',
+      show: 'brief',
       scene: '科技成果转移转化平台连接专家成果、知识产权与企业需求，前站、管理后台、专家小程序与直播四端并行。',
       action: '统一请求层、缓存与工具函数，OSS 上传、动态录入等重复表单抽成业务组件；直播侧接入 zego 音视频与超级白板；建立分支策略、Code Review 与 CI/CD。',
       result: '==四端==按期上线；分支策略、Code Review 与 CI/CD 把问题前置到提交阶段，公共组件与工具层被后续需求直接复用。'
@@ -304,7 +304,7 @@ export const resume: Resume = {
       name: '4S 店 SAAS 系统',
       role: '独立开发',
       period: '2022.02 - 2022.08',
-      paper: 'brief',
+      show: 'brief',
       scene: '基于支付宝芝麻 GO、花呗分期的 4S 店营销工具，用户端承接活动、商户端负责运营，一人负责双端。',
       action: '定下双端结构与接口约定，OSS 上传、OCR、车牌输入、选择器等高频交互一次封装、两端复用。',
       result: '单店月保养 GMV ==40 万==，后续接入支付宝域内消息与灯火平台承接投放。'
@@ -313,7 +313,7 @@ export const resume: Resume = {
       name: '同律人 · 法律咨询',
       role: '独立开发',
       period: '2020.01 - 2020.07',
-      paper: 'none',
+      show: 'online-only',
       scene: '法律咨询 App，覆盖内容课程、在线咨询、支付、订单与钱包，一人从零做到上线。',
       action: '前端搭建与接口联调独立完成；在线咨询接入 `tim-js-sdk`，分享配置与图片上传抽成公共能力。',
       result: '整站独立交付，==IM 在线咨询==串起课程、支付与订单。'
@@ -322,7 +322,7 @@ export const resume: Resume = {
       name: '国药齐富微信商城',
       role: '核心开发',
       period: '2018.12 - 2019.12',
-      paper: 'none',
+      show: 'online-only',
       scene: '医药电商 H5 商城，从药品、保健、医疗器械、医生预约到下单支付，都在同一套移动端壳里。',
       action: '统一 `axios` 请求与异常兜底，多机型适配用 postcss-px-to-viewport 收口；地址、预约、优惠券等重复表单抽成业务组件。',
       result: '交付商品浏览、购物车、下单支付、医生预约与积分卡券==全链路==，请求层与组件沿用到后续版本。'
@@ -331,7 +331,7 @@ export const resume: Resume = {
       name: '南海燃气 · 燃气管家',
       role: '核心开发',
       period: '2017.08 - 2019.03',
-      paper: 'none',
+      show: 'online-only',
       scene: '燃气用户、客服与施工师傅共用公众号加后台，缴费报数到安装、改管、维修、安检线上流转。',
       action: '负责前站与配套后台；用全局 filters 与 `require.context` 自动注册 vuex module，省掉多模块重复接线。',
       result: '用户预约、后台派单、师傅现场回填接成闭环，覆盖安装、维修、安检等==多类民生服务==。'
@@ -340,7 +340,7 @@ export const resume: Resume = {
       name: '佛山智慧口岸',
       role: '核心开发',
       period: '2018.01 - 2018.07',
-      paper: 'brief',
+      show: 'brief',
       scene: '「单一窗口」延伸的口岸信息化平台，查验管理、集装箱动态与多类预警按机构与角色分权。',
       action: '用 `router.beforeEach` 配合 addRoutes 做动态菜单，以 ==v-permission== 指令统一按钮级校验。',
       result: '菜单与按钮双层权限支撑分级管理，查验与预警模块长期稳定运行。'

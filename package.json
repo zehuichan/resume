@@ -13,7 +13,9 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit -p tsconfig.app.json && vue-tsc --noEmit -p tsconfig.node.json && vite build",
     "preview": "vite preview",
-    "budget": "node ./scripts/check-budget.mjs"
+    "budget": "node ./scripts/check-budget.mjs",
+    "check": "pnpm build && pnpm run budget",
+    "lint:design": "pnpm --package=@google/design.md@0.4.0 dlx designmd lint DESIGN.md"
   },
   "author": "chenzehui",
   "license": "MIT",

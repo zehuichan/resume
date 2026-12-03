@@ -1,5 +1,5 @@
+import type { Resume } from '@content/types'
 import { plain } from './text'
-import type { Resume } from './types'
 
 /** 一个复制块。`label` 是招聘平台上的字段名，栏目只有一个字段时不写 */
 export interface CopyField {
