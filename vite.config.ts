@@ -46,8 +46,6 @@ export default defineConfig({
     }
   },
   server: {
-    strictPort: true,
-    // Agent 的草稿目录：Windows 上文件被占用时监听会抛 EBUSY 让开发服务器退出
-    watch: { ignored: ['**/.agent-scratch/**'] }
+    strictPort: true
   }
 })
