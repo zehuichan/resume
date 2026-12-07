@@ -19,6 +19,28 @@ function resumeMarkdown(): Plugin {
   }
 }
 
+/**
+ * `resume.md` 只在构建时生成，源码里没有这个文件，所以 `index.html` 只留占位，
+ * 构建时才写出指向它的链接（带 base），开发服务器里两处都是空的
+ */
+function resumeMarkdownLinks(): Plugin {
+  let base = '/'
+  return {
+    name: 'resume-markdown-links',
+    configResolved(config) {
+      base = config.base
+    },
+    transformIndexHtml(html, ctx) {
+      const url = `${base}resume.md`
+      const alt = ctx.bundle
+        ? `<link rel="alternate" type="text/markdown" href="${url}" title="陈泽辉的简历（Markdown）" />`
+        : ''
+      const noscript = ctx.bundle ? `<a href="${url}">陈泽辉的简历（Markdown）</a>` : ''
+      return html.replace('<!--resume-md-alt-->', alt).replace('<!--resume-md-noscript-->', noscript)
+    }
+  }
+}
+
 const startupPlaceholder = '<!--startup-mark-->'
 
 /** 把 `brand/mark-loading.svg` 内联进 `index.html` 的启动画面，首帧就在，不再等一次请求 */
@@ -38,7 +60,7 @@ function startupMark(): Plugin {
 // 部署到 GitHub Pages 项目站点：https://<user>.github.io/resume/
 export default defineConfig({
   base: '/resume/',
-  plugins: [tailwindcss(), vue(), resumeMarkdown(), startupMark()],
+  plugins: [tailwindcss(), vue(), resumeMarkdown(), resumeMarkdownLinks(), startupMark()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
