@@ -12,32 +12,32 @@ export const resume: Resume = {
   ],
 
   summary:
-    '敬城集团前端负责人，带 ==20 人==前端团队，负责前端技术路线决策、排期分工与 Code Review。集团 all in AI、研发全员配备 Cursor，我把团队规范固化为 Agent Skills 与 `create-app` 脚手架：三端模板、brick 组件库、Apifox 接口生成、Sentry 告警与 E2E 回归建仓即接齐，==21== 个业务仓统一按此交付。自研 Tenon 低代码画布、Forme 表单引擎与 Flowgram 审批流设计器，牵头 21 仓从 commonPage 渐进迁移到 Forme。此前负责中视 ETC 一站式发行平台前端，落地多省、==日均发行 10000+==。',
+    '敬城集团前端负责人，带 ==20 人==前端团队，负责技术路线、架构治理与研发效能。0-1 搭建集团前端==内部开发者平台（IDP）==：`create-app` 四端模板、`@george/lint` 规范门禁、`brick` 三端组件库、Verdaccio 私服、Apifox 接口生成、Sentry 告警、`create-e2e` 回归与 GitLab CI/CD 打通建仓到发版黄金路径，统一支撑 ==21== 个业务仓交付。集团全员配备 `Cursor`、`Codex`，沉淀 Agent Skills、MCP、`vibe-harness` 校验与 AI Token 成本看板，让 AI 产出按统一规范合入生产。自研 Tenon 低代码画布、Forme 表单引擎与 Flowgram 审批流；向 `vue-vben-admin` 开源社区合入 ==5 个 PR==。此前负责中视 ETC 发行平台，落地多省、==日均发行 10000+==。',
 
   skills: [
     {
-      name: '团队管理',
-      body: '敬城带 ==20 人==前端团队，负责排期、分工、Code Review 与技术方案决策，组织 AI-Coding 技术分享；兴工建立分支策略、Code Review 与 CI/CD，中视建立 Code Review 规范。规范落进脚手架与 Skills，不靠口头约定。'
-    },
-    {
-      name: '架构设计',
-      body: 'Tenon / Forme 协议先行：设计器与渲染器读同一份文档，物料、插件解耦并拆成可独立发布的包，存量页面按板块渐进迁移；三端（后台 / H5 / 小程序）标准模板配 brick / brick-mobile / brick-mini（Ant Design Vue / Vant / TDesign UniApp）；Flowgram 包结构对齐 Vue Flow。'
-    },
-    {
-      name: '前端工程化',
-      body: '主导 `vite` / monorepo 与 GitLab CI/CD；`create-app`、`create-e2e` 发布私服，==21== 个业务仓统一建仓并接入回归；Apifox 作为 OpenAPI 真相源，`openapi-ts-request` 统一生成类型、请求与错误码语义。'
-    },
-    {
-      name: '质量与稳定性',
-      body: '请求层、权限、字典与异常兜底先定规范再写业务；Sentry SOP 全量接入，Issue 推送企微告警群；业务仓用 `create-e2e` 接入 Playwright 回归，agent-browser 辅助探路写测；神策 / 友盟埋点统一接入。'
+      name: '研发平台 IDP',
+      body: '主导集团前端==内部开发者平台（IDP）==：`create-app` 四端模板、`@george/lint` 统一规范包、Verdaccio 私服与 GitLab CI/CD（verify / build 并行、Turbo 缓存、内外网双节点发版与企微通知）打通建仓到发版黄金路径；Apifox 作为 OpenAPI 真相源，`openapi-ts-request` 生成接口层，==21== 个业务仓统一交付。'
     },
     {
       name: 'AI 工程化',
-      body: '集团研发全员 `Cursor`，维护团队 `agent-skills`：`vue-vben-crud`、`vue-components-practices`、`ui-autotest`、`first-principles-review`；`e2e-module-sop` 随 `create-e2e` 下发，Agent 按团队标准产码与写测。'
+      body: '集团研发全员配备 `Cursor`、`Codex`，沉淀团队 `agent-skills`（`vue-vben-crud`、`vue-components-practices`、`html-antd-proto`、`ui-autotest`、`first-principles-review`）与 `vibe-harness` 校验；打通 Tenon MCP、Playwright MCP 与 `e2e-module-sop` 下发；上线 AI Token 成本看板（Cursor Admin API 月度台账）并组织全员 `vibe-coding` 分享。'
+    },
+    {
+      name: '架构设计',
+      body: 'Tenon / Forme 协议先行：设计器与渲染器读同一份文档，物料、插件解耦并独立发包，存量页面按板块渐进迁移；四端标准模板（后台 / H5 / 小程序 / 基础）配 `brick` / `brick-mobile` / `brick-mini`（Ant Design Vue / Vant / TDesign UniApp，内置虚拟滚动与远程字典）；Flowgram 包结构对齐 Vue Flow。'
+    },
+    {
+      name: '质量与稳定性',
+      body: '请求层（幂等键）、权限、字典与异常兜底先定规范再写业务；`@george/lint` + `lefthook` + CI `verify` 构成自动门禁；Sentry SOP 接入并推送企微告警群；`create-e2e` 接入 Playwright 回归与 `doctor` 体检，Playwright MCP 辅助探路写测；神策 / 友盟埋点统一接入。'
+    },
+    {
+      name: '团队管理',
+      body: '敬城带 ==20 人==前端团队，负责技术路线、排期分工、Code Review 与跨业务仓治理，把规范落进脚手架、门禁与 Skills，不靠口头约定；组织 `vibe-coding` / `vibe-harness` 技术分享；兴工建立分支策略、Code Review 与 CI/CD，中视建立组件库与 Code Review 规范。'
     },
     {
       name: '跨端研发',
-      body: '物流、科技成果、ETC、商城、燃气等项目中，用 `vue2/3`、`taro`、`uniapp` 与原生小程序交付 H5、公众号、小程序与后台，多端共用同一套工程规范。'
+      body: '物流、科技成果、ETC、商城、燃气等项目中，用 `vue2/3`、`taro`、`uniapp` 与原生小程序交付管理后台、H5、公众号与小程序，多端共用同一套工程与门禁规范。'
     }
   ],
 
@@ -49,13 +49,14 @@ export const resume: Resume = {
       role: '前端负责人',
       period: '2025.09 - 至今',
       highlights: [
-        '带 ==20 人==前端团队，负责排期、分工、Code Review 与规范推广，前端技术路线与方案由本人决策，组织 AI-Coding 技术分享',
-        '集团 all in AI、研发全员 Cursor，0-1 搭建前端基建主链路（脚手架、三端模板、brick、OpenAPI、Sentry、CI/CD、埋点）、Tenon / Forme 低代码、Flowgram 审批流与 Agent Skills',
-        'ERP / QMS / SRM / OA / CRM 等 ==21== 个业务仓统一建仓、接口与回归口径，全员 AI 产出按同一套规范合入生产；牵头 21 仓从 commonPage 渐进迁移到 Forme（新板块先上、旧板块逐步迁）'
+        '带 ==20 人==前端团队，负责前端技术路线、排期分工、Code Review 与跨仓治理，组织 `vibe-coding` / AI-Coding 技术分享与成本宣贯',
+        '0-1 搭建集团前端==内部开发者平台（IDP）==与低代码体系：`create-app` 四端模板、`@george/lint`、`brick` 三端组件库、Verdaccio 私服、OpenAPI 生成、Sentry、GitLab CI/CD、`create-e2e`、Agent Skills / MCP 与 AI Token 成本看板；自研 Tenon / Forme 低代码与 Flowgram 审批流',
+        'ERP / QMS / SRM / OA / CRM 等 ==21== 个业务仓统一建仓、门禁、接口与回归黄金路径，全员 AI 产出按同一规范合入生产；牵头 21 仓从 commonPage 渐进迁移到 Forme，并修复 6 大核心业务仓 SSO 漏洞与统一企微扫码登录'
       ],
       keywords: [
         '集团中后台',
         'ERP',
+        '内部开发者平台(IDP)',
         '低代码',
         '前端架构',
         'Vue3',
@@ -66,26 +67,29 @@ export const resume: Resume = {
         'Vant',
         'TDesign UniApp',
         'OpenAPI',
+        'oxlint',
         'Playwright',
         'Sentry',
+        'Verdaccio',
         'GitLab CI/CD',
         'Cursor',
+        'Codex',
         'Agent Skills',
         'MCP'
       ],
       online: {
         content: [
-          '担任前端负责人，带领 20 人前端团队，负责排期、分工、Code Review 与规范推广，前端技术路线与方案由本人决策，组织 AI-Coding 技术分享；集团 all in AI、研发全员配备 Cursor，由本人制定 AI 编码标准与落地链路',
-          '主导前端基建主链路：规范固化为可安装脚手架，建仓即带三端模板、brick 组件与回归层；Apifox 作为接口唯一真相源，生成类型与请求；Sentry SOP 全量接入，Issue 推送企微告警群；GitLab CI/CD 自动部署，神策 / 友盟埋点统一接入',
-          '架构主导 Tenon 低代码画布：Schema 协议先行，设计器、渲染器、物料与插件解耦，业务仓接入 @tenon/plugin 一行即可；Agent 经 MCP 读写同一份 Schema，写操作需人工审批',
+          '担任前端负责人，带领 20 人前端团队，负责技术路线、排期分工、Code Review 与跨仓治理，组织 vibe-coding / AI-Coding 技术分享；集团 all in AI、研发全员配备 Cursor、Codex，由本人制定 AI 编码标准、Token 成本治理与落地链路',
+          '0-1 主导集团前端内部开发者平台（IDP）：规范固化为 create-app 四端模板脚手架、@george/lint 统一规范包、brick 三端组件库与 Verdaccio 私服；Apifox 作为接口唯一真相源生成请求层；Jenkins 迁移至 GitLab CI/CD（verify/build 并行、Turbo 缓存、内外网双节点发布与企微通知）；Sentry SOP、神策 / 友盟埋点与 create-e2e 回归统一接入',
+          '架构主导 Tenon 低代码画布：Schema 协议先行，设计器、渲染器、物料与插件解耦，12 个 @tenon/* 包独立发版，业务仓接入 @tenon/plugin 一行即可；Agent 经 MCP 读写同一份 Schema，写操作需人工审批',
           '架构主导 Forme 表单页面引擎：按协议 → 引擎 → 物料 kit → 成品壳分层，设计器与渲染器读同一份 FormDocument，@forme/plugin 以一个 Vite 插件接入；独立开发 Flowgram 审批流设计器，兼容 EasyProcess 存量流程',
-          '独立主导 GeorgeGroup Agent Skills：把提示词做成可安装 Skills（vue-vben-crud、组件实践、UI 自测、第一性原理评审），E2E SOP 随 create-e2e 下发，回归统一走 Playwright'
+          '主导 GeorgeGroup AI 研发套件：沉淀可安装 Agent Skills（vue-vben-crud、组件实践、html-antd-proto、UI 自测、第一性原理评审）与 vibe-harness 校验，E2E SOP 与锁定版 Playwright MCP 随 create-e2e 下发；上线 AI Token 成本看板自动拉取全员月度用量台账'
         ],
         result: [
-          'create-app@1.0.0、create-e2e@1.2.0 发布私服，新仓从开局到可回归一次给齐；ERP / QMS / SRM / OA / CRM 等 21 个业务仓统一运行这套链路',
-          '人工搭建与 Agent 共用一份 Schema，@tenon/* 1.x 已接入 FIMS 业务仓；官网 https://tenon.gbuilderchina.com/',
-          'Forme 7 个包、Flowgram 全套发布私服；制定 21 个业务仓渐进迁移路线：新板块直接上 Forme，旧路由保留 commonPage 按板块逐步迁移，迁移期间旧板块照常运行',
-          '标准 CRUD 分钟级生成；20 人团队的 Cursor 产出按同一套 Skills 落进脚手架回归层，评审与 UI 自测纳入日常流程'
+          'create-app@1.1.0、create-e2e@1.8.0、@george/lint@1.3.1、@brick/core@0.19.0 全套发布 Verdaccio 私服，新仓从建仓、门禁到可回归与发版形成黄金路径；ERP / QMS / SRM / OA / CRM 等 21 个业务仓统一运行这套链路，同期完成 6 大核心仓 SSO 修复与企微扫码登录上线',
+          '人工搭建与 Agent 共用一份 Schema，@tenon/* 1.x（12 包）已接入 FIMS、FSSC 等业务仓；官网 https://tenon.gbuilderchina.com/',
+          'Forme 7 个包、Flowgram 全套发布私服，Flowgram 已正式替换 ERP3 旧版 EasyProcess 设计器；制定 21 个业务仓渐进迁移路线：新板块直接上 Forme，旧路由保留 commonPage 按板块逐步迁移',
+          '标准 CRUD 分钟级生成；20 人团队的 Cursor、Codex 产出按同一套 Skills 落进门禁与 Playwright 回归层；持续向 vue-vben-admin 开源社区贡献并合入 5 个 PR'
         ]
       }
     },
@@ -214,29 +218,13 @@ export const resume: Resume = {
 
   projects: [
     {
-      name: '敬城集团前端基建主链路',
-      role: '负责人 · 体系主导',
-      period: '2025.09 - 至今',
-      show: 'full',
-      scene:
-        '20 人前端团队并行支撑集团后台、H5、小程序，各仓模板、组件、接口与测试各自维护，新仓反复从零搭建；全员用 Cursor 后，写法差异被成倍放大。',
-      action:
-        '定下「规范进工具、不靠口头约定」的路线：`create-app` 建仓即带三端模板、brick 三端组件与回归层；Apifox 作为接口唯一真相源，生成类型与请求；Sentry SOP、GitLab CI/CD、神策 / 友盟埋点统一接入，Issue 推送企微告警群。',
-      result:
-        '`create-app@1.0.0`、`create-e2e@1.2.0` 发布私服，新仓从开局到可回归一次给齐；ERP / QMS / SRM / OA / CRM 等 ==21== 个业务仓、==20 人==团队统一运行这套链路。',
-      learning: '团队一旦用 AI 写代码，口头规范就管不住；规范要做成建仓即带的工具和回归层，才会真的被执行。'
-    },
-    {
-      name: 'Tenon 低代码画布引擎',
-      href: 'https://tenon.gbuilderchina.com/',
-      role: '架构主导',
-      period: '2026.07 - 至今',
-      show: 'full',
-      scene: '中后台表单、表格、流程页重复开发成本高；需要在现有 pro-code 体系内补上可视化搭建，不另起一套，并让 Agent 操作同一画布。',
-      action:
-        'Schema 协议先行，设计器、渲染器、物料与插件按协议解耦，拆成可独立发布的包；业务仓接入 `@tenon/plugin` 一行即可；Agent 经 MCP 读写同一份 Schema，写操作需人工审批。',
-      result: '人工搭建与 Agent 共用一份 Schema；`@tenon/*` 1.x 已接入 FIMS 业务仓；官网 https://tenon.gbuilderchina.com/。',
-      learning: '先把协议定稳再写设计器：人和 Agent 改的是同一份 Schema，Agent 的写操作必须留人工审批这道口。'
+      name: 'Flowgram 审批流设计器',
+      role: '独立主导',
+      period: '2026.10 - 至今',
+      show: 'brief',
+      scene: '审批流程（发起、审批、抄送、条件、结束）原由 EasyProcess 设计器承载，存量流程数据需要直接沿用。',
+      action: '迁入 EasyProcess 的递归渲染、条件分支、校验角标与平移缩放；节点配置、人员、部门与持久化交给宿主，设计器只负责画布。',
+      result: '文档结构兼容 EasyProcess JSON，存量流程直接读取；包结构对齐 Vue Flow，6 个子包 + 伞包发布私服，已在 ERP3 正式替换旧版 EasyProcess 设计器。'
     },
     {
       name: 'Forme 表单页面引擎',
@@ -252,35 +240,40 @@ export const resume: Resume = {
       learning: '换掉存量页面靠按板块渐进，不靠一次替换；引擎只管页面结构，数据、权限和副作用留给宿主。'
     },
     {
-      name: 'GeorgeGroup Agent Skills · AI 编码基建',
+      name: 'Tenon 低代码画布引擎',
+      href: 'https://tenon.gbuilderchina.com/',
+      role: '架构主导',
+      period: '2026.07 - 至今',
+      show: 'full',
+      scene: '中后台表单、表格、流程页重复开发成本高；需要在现有 pro-code 体系内补上可视化搭建，不另起一套，并让 Agent 操作同一画布。',
+      action:
+        'Schema 协议先行，设计器、渲染器、物料与插件按协议解耦，拆成 ==12 个==可独立发布的 `@tenon/*` 包；业务仓接入 `@tenon/plugin` 一行即可；Agent 经 MCP 读写同一份 Schema，写操作需人工审批。',
+      result: '人工搭建与 Agent 共用一份 Schema，`@tenon/*` 1.x 已接入 FIMS、FSSC 等业务仓并托管私服；官网 https://tenon.gbuilderchina.com/。',
+      learning: '先把协议定稳再写设计器：人和 Agent 改的是同一份 Schema，Agent 的写操作必须留人工审批这道口。'
+    },
+    {
+      name: '敬城集团前端内部开发者平台（IDP）',
+      role: '负责人 · 平台主导',
+      period: '2025.09 - 至今',
+      show: 'full',
+      scene:
+        '20 人前端团队并行支撑集团后台、H5、小程序，各仓模板、规范、组件、接口与测试各自维护，建仓与升级成本高；全员用 Cursor、Codex 后，写法与质量差异被成倍放大。',
+      action:
+        '定下「规范进工具、门禁自动化」的平台路线：`create-app` 建仓即带四端模板与 `brick` 三端组件，`@george/lint` + `lefthook` 统一本地与 CI 门禁；搭建 Verdaccio 私服，Apifox 作为接口真相源自动生成请求层；Jenkins 迁至 GitLab CI/CD（verify / build 并行、Turbo 缓存、内外网双节点发版与企微通知）；统一接入 Sentry 告警、神策 / 友盟埋点与 `create-e2e` 回归层。',
+      result:
+        '`create-app@1.1.0`、`create-e2e@1.8.0`、`@george/lint@1.3.1`、`@brick/core@0.19.0` 全套发布私服，打通建仓到发版黄金路径；ERP / QMS / SRM / OA / CRM 等 ==21== 个业务仓、==20 人==团队统一运行，同期完成 6 大核心仓 SSO 修复与企微扫码登录上线。',
+      learning: '把工程规范当内部产品做：团队全员用 AI 写代码后，口头约定会立刻失效，规范必须固化进脚手架、门禁和回归层才能规模落地。'
+    },
+    {
+      name: 'GeorgeGroup AI 工程化套件（Skills · MCP · 成本治理）',
       role: '独立主导',
       period: '2025.09 - 至今',
       show: 'full',
-      scene: '集团 all in AI，研发全员配备 `Cursor`；CRUD 产出变快，但目录、写法与自测各凭习惯，难以直接合入生产。',
+      scene: '集团 all in AI，研发全员配备 `Cursor`、`Codex`；CRUD 产出变快，但目录、写法与自测各凭习惯，难以直接合入生产，且团队 AI Token 消耗缺乏透明度量。',
       action:
-        '把提示词做成可安装 Skills：`vue-vben-crud` 管 CRUD 骨架，组件实践、UI 自测、第一性原理评审各成一项；E2E SOP 随 `create-e2e` 下发，回归统一走 Playwright；配套 AI-Coding 技术分享推广到全员。',
-      result: '标准 CRUD ==分钟级==生成；==20 人==团队的 Cursor 产出按同一套 Skills 落进脚手架回归层，评审与 UI 自测纳入日常流程。',
-      learning: 'AI 让产出变快，瓶颈就挪到了评审和自测；提示词要做成能安装、能回归的 Skills，团队才复用得起来。'
-    },
-    {
-      name: '中视 ETC 一站式发行平台',
-      role: '前端负责',
-      period: '2020.09 - 2022.10',
-      show: 'full',
-      scene: '全国 ETC 发行平台对接多省发行方，客货车发行、通行扣费、售后与车主服务压在同一套后台。',
-      action:
-        '负责选型与框架搭建，把请求、字典、菜单权限重构为公共基础层；高频控件基于 `element-ui` 做成业务组件库发布私服，同期建立 Code Review 规范。',
-      result: '落地广西、内蒙古、黑龙江、北京、安徽、江苏等省份，==日均发行 10000+==，累计服务用户 100 万；公司级组件库跨项目复用。',
-      learning: '多个省份共用一套后台时，先把请求、字典和权限收成公共层，再往上叠各省的差异。'
-    },
-    {
-      name: 'Flowgram 审批流设计器',
-      role: '独立主导',
-      period: '2026.10 - 至今',
-      show: 'brief',
-      scene: '审批流程（发起、审批、抄送、条件、结束）原由 EasyProcess 设计器承载，存量流程数据需要直接沿用。',
-      action: '迁入 EasyProcess 的递归渲染、条件分支、校验角标与平移缩放；节点配置、人员、部门与持久化交给宿主，设计器只负责画布。',
-      result: '文档结构兼容 EasyProcess JSON，存量流程直接读取；包结构对齐 Vue Flow，core 与背景、控件、缩略图分包，全套发布私服。'
+        '把规范做成可安装 Skills（`vue-vben-crud`、`vue-components-practices`、`html-antd-proto`、`ui-autotest`、`first-principles-review`）并在核心基建仓落地 `vibe-harness` 校验；`e2e-module-sop` 与锁定版 Playwright MCP 随 `create-e2e` 下发，`doctor` 体检加 Playwright 统一回归；上线 AI Token 成本看板（Cursor Admin API 自动同步月度台账）并组织全员 `vibe-coding` 分享。',
+      result: '标准 CRUD ==分钟级==生成；==20 人==团队的 Cursor、Codex 产出按同一套 Skills 落进门禁与回归层，评审、UI 自测与 Token 成本核算纳入日常流程。',
+      learning: 'AI 让产出变快后，瓶颈就挪到了评审、验证和成本控制；规范要做成能安装、能自动回归的 Skills，团队才复用得起来。'
     },
     {
       name: '和林国际物流信息管理系统',
@@ -299,6 +292,17 @@ export const resume: Resume = {
       scene: '科技成果转移转化平台连接专家成果、知识产权与企业需求，前站、管理后台、专家小程序与直播四端并行。',
       action: '统一请求层、缓存与工具函数，OSS 上传、动态录入等重复表单抽成业务组件；直播侧接入 zego 音视频与超级白板；建立分支策略、Code Review 与 CI/CD。',
       result: '==四端==按期上线；分支策略、Code Review 与 CI/CD 把问题前置到提交阶段，公共组件与工具层被后续需求直接复用。'
+    },
+    {
+      name: '中视 ETC 一站式发行平台',
+      role: '前端负责',
+      period: '2020.09 - 2022.10',
+      show: 'full',
+      scene: '全国 ETC 发行平台对接多省发行方，客货车发行、通行扣费、售后与车主服务压在同一套后台。',
+      action:
+        '负责选型与框架搭建，把请求、字典、菜单权限重构为公共基础层；高频控件基于 `element-ui` 做成业务组件库发布私服，同期建立 Code Review 规范。',
+      result: '落地广西、内蒙古、黑龙江、北京、安徽、江苏等省份，==日均发行 10000+==，累计服务用户 100 万；公司级组件库跨项目复用。',
+      learning: '多个省份共用一套后台时，先把请求、字典和权限收成公共层，再往上叠各省的差异。'
     },
     {
       name: '4S 店 SAAS 系统',
@@ -349,9 +353,14 @@ export const resume: Resume = {
 
   openSource: [
     {
+      name: 'vue-vben-admin',
+      href: 'https://github.com/vbenjs/vue-vben-admin/pulls?q=is%3Apr+author%3Azehuichan+is%3Amerged',
+      desc: '上游社区贡献者 · 合入 5 个 PR（useDictStore 字典 Store、form-ui 分组与自动标签宽度、TableAction）'
+    },
+    {
       name: 'workbench',
       href: 'https://zehuichan.github.io/workbench/',
-      desc: 'Vue · 可编辑表格工作台（PlusTable / Filters）· 含 ERP 联动场景 playground'
+      desc: 'Vue 3 前端实验台 · 组件、Composables 与业务场景的可交互 Playground'
     },
     {
       name: 'element-components',
