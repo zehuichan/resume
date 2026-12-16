@@ -106,7 +106,7 @@ body {
   font-family: var(--font-mono);
   font-size: 0.84em;
   font-weight: 600;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 @page resume {
@@ -120,10 +120,24 @@ body {
   }
 
   .resume-page .resume {
-    max-width: 184mm;
+    max-width: 186mm;
     margin: 0 auto;
-    padding: 0 5mm;
+    padding: 0 3mm;
     border: none;
+  }
+
+  .resume-page .text-name {
+    font-size: 28px;
+  }
+
+  .resume-page .text-body {
+    font-size: 12.2px;
+    line-height: 1.46;
+  }
+
+  .resume-page .text-ui {
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   /* 最小字号 9pt：技术词按正文的 0.84 倍会掉到 9pt 以下 */
