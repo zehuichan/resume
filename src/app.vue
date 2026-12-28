@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { resume } from '../content/resume'
-import BaseEntry from './components/base-entry.vue'
-import BaseRichText from './components/base-rich-text.vue'
-import BaseSection from './components/base-section.vue'
+import { BaseEntry, BaseRichText, BaseSection } from './components'
 
 const avatar = `${import.meta.env.BASE_URL}${resume.avatar}`
 const spec = [`${new Date().getFullYear() - resume.careerStart} 年+ 工作经验`, ...resume.meta].join(' · ')
