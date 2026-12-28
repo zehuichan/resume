@@ -1,4 +1,4 @@
-/** 带标记的正文：`==重点==` 主色加粗，`` `技术词` `` 等宽 */
+/** 正文，`==重点==` 会主色加粗 */
 export type Rich = string
 
 export interface Resume {
@@ -12,31 +12,18 @@ export interface Resume {
   meta: string[]
   contacts: { text: string; href: string }[]
   summary: Rich
-  skills: { name: string; body: Rich }[]
-  companies: Company[]
-  projects: Project[]
+  /** 每类一行关键词 */
+  skills: { name: string; body: string }[]
+  companies: Entry[]
+  projects: Entry[]
   openSource: { name: string; href: string; desc: string }[]
   education: { school: string; major: string; degree: string }[]
 }
 
-export interface Company {
+/** 一段工作或一个项目 */
+export interface Entry {
   name: string
   role: string
   period: string
-  highlights: Rich[]
-  keywords: string[]
-}
-
-export interface Project {
-  name: string
-  href?: string
-  role: string
-  period: string
-  /** `full`：写背景、做法、结果、收获四条；`brief`：只写一行结果 */
-  show: 'full' | 'brief'
-  scene: Rich
-  action: Rich
-  result: Rich
-  /** 只在 `full` 上出现 */
-  learning?: Rich
+  points: Rich[]
 }

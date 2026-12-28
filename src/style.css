@@ -46,7 +46,6 @@
 
 @theme {
   --font-sans: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
 
   --text-meta: 12px;
   --text-meta--line-height: 1.6;
@@ -85,13 +84,6 @@ body {
   background: var(--primary-soft);
 }
 
-.tech {
-  font-family: var(--font-mono);
-  font-size: 0.84em;
-  font-weight: 600;
-  overflow-wrap: break-word;
-}
-
 @page {
   size: A4;
   margin: 12mm 0;
@@ -121,11 +113,6 @@ body {
   .resume-page .text-ui {
     font-size: 13px;
     line-height: 1.5;
-  }
-
-  /* 最小字号 9pt：技术词按正文的 0.84 倍会掉到 9pt 以下 */
-  .resume-page .tech {
-    font-size: 9pt;
   }
 
   .break-avoid {

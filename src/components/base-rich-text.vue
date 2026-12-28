@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import type { Rich } from '../../content/types'
-import { parseRich } from '../text'
 
 defineProps<{ text: Rich }>()
 </script>
 
 <template>
-  <template v-for="(t, i) in parseRich(text)" :key="i">
-    <code v-if="t.kind === 'tech'" class="tech">{{ t.value }}</code>
-    <strong v-else-if="t.kind === 'hl'" class="font-bold text-primary">{{ t.value }}</strong>
-    <template v-else>{{ t.value }}</template>
+  <!-- 按带捕获组的正则拆分，奇数项就是 ==重点== 里的字 -->
+  <template v-for="(part, i) in text.split(/==([^=]+)==/)" :key="i">
+    <strong v-if="i % 2" class="font-bold text-primary">{{ part }}</strong>
+    <template v-else>{{ part }}</template>
   </template>
 </template>
