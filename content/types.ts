@@ -11,7 +11,8 @@ export interface Resume {
   /** 页头年限后面的几项，如城市、学历、到岗时间 */
   meta: string[]
   contacts: { text: string; href: string }[]
-  summary: Rich
+  /** 每条先写能力，再用事实支撑 */
+  summary: { name: string; body: Rich }[]
   /** 每类一行关键词 */
   skills: { name: string; body: string }[]
   companies: Entry[]

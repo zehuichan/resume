@@ -30,7 +30,11 @@ const history = [
       </header>
 
       <BaseSection id="summary" title="个人优势">
-        <p class="m-0 text-ui leading-[1.75] text-ink-soft"><BaseRichText :text="resume.summary" /></p>
+        <ul class="m-0 list-disc space-y-1.5 pl-5 text-body text-ink-soft marker:text-ink-faint print:space-y-1">
+          <li v-for="s in resume.summary" :key="s.name">
+            <strong class="font-semibold text-ink">{{ s.name }}：</strong><BaseRichText :text="s.body" />
+          </li>
+        </ul>
       </BaseSection>
 
       <BaseSection id="skills" title="专业技能">
