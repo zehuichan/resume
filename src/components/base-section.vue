@@ -1,6 +1,6 @@
 <script setup lang="ts">
-/** 一个栏目。简历页传 `id`，`#/#<id>` 能直接链到这一栏，栏目改名不影响链接 */
-defineProps<{ title: string; id?: string }>()
+/** 一个栏目，`#<id>` 能直接链到 */
+defineProps<{ title: string; id: string }>()
 </script>
 
 <template>

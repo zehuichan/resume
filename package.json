@@ -12,22 +12,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit -p tsconfig.app.json && vue-tsc --noEmit -p tsconfig.node.json && vite build",
-    "preview": "vite preview",
-    "budget": "node ./scripts/check-budget.mjs",
-    "check": "pnpm build && pnpm run budget",
-    "lint:design": "pnpm --package=@google/design.md@0.4.0 dlx designmd lint DESIGN.md"
+    "preview": "vite preview"
   },
   "author": "chenzehui",
   "license": "MIT",
   "dependencies": {
-    "@lucide/vue": "^1.46.0",
-    "@vueuse/core": "^15.1.0",
-    "vue": "^3.5.42",
-    "vue-router": "^5.3.1"
+    "vue": "^3.5.42"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^26.2.0",
     "@vitejs/plugin-vue": "^6.0.9",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",

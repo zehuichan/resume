@@ -1,5 +1,5 @@
-/* 全站唯一的样式表。色值只写在这里，和 DESIGN.md 的 colors 一一对应；组件只用角色类名（bg-surface、text-ink-soft）。
-   顺序：浅色令牌 → 深色令牌（只在屏幕上）→ 打印令牌（最后，永远白纸深字）→ 主题映射 → 简历排版 → 打印规则。 */
+/* 全站唯一的样式表，色值和字号只写在这里。
+   顺序：浅色 → 深色（只在屏幕上）→ 打印（最后，永远白纸深字）→ 主题映射 → 打印排版。 */
 @import 'tailwindcss';
 
 :root {
@@ -7,8 +7,6 @@
 
   --page: #fafafa;
   --surface: #ffffff;
-  --hover: #f0f0f0;
-  --selected: #e4e4e4;
   --line: #e5e5e5;
   --ink: #1f1f1f;
   --ink-soft: #444746;
@@ -23,8 +21,6 @@
   :root {
     --page: #131314;
     --surface: #1e1f20;
-    --hover: #333537;
-    --selected: #3a3c3e;
     --line: #444746;
     --ink: #e3e3e3;
     --ink-soft: #c4c7c5;
@@ -52,7 +48,6 @@
   --font-sans: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
 
-  /* 字号六档，页面不写 text-[Npx] */
   --text-meta: 12px;
   --text-meta--line-height: 1.6;
   --text-body: 13px;
@@ -61,21 +56,14 @@
   --text-ui--line-height: 1.6;
   --text-heading: 16px;
   --text-heading--line-height: 1.4;
-  --text-title: 24px;
-  --text-title--line-height: 1.3;
   --text-name: 32px;
   --text-name--line-height: 1.2;
-
-  --radius-md: 6px;
-  --radius-xl: 10px;
 }
 
 /* 令牌随明暗变，类名只读变量，所以用 inline */
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
-  --color-hover: var(--hover);
-  --color-selected: var(--selected);
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
@@ -97,11 +85,6 @@ body {
   background: var(--primary-soft);
 }
 
-/* 简历：A4 排版 */
-.resume-page {
-  page: resume;
-}
-
 .tech {
   font-family: var(--font-mono);
   font-size: 0.84em;
@@ -109,7 +92,7 @@ body {
   overflow-wrap: break-word;
 }
 
-@page resume {
+@page {
   size: A4;
   margin: 12mm 0;
 }
